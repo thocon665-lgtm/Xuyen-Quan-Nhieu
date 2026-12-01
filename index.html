@@ -1,1 +1,2486 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xuyến Quan Nhiêu Quốc — Tử Cấm Thành Sổ Bộ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts hỗ trợ tiếng Việt nét cổ điển trang nhã -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,700&family=Noto+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
+    <style>
+        /* Bảng màu cổ phong: Giấy Tuyên ngà ấm, đỏ chu sa, vàng kim cổ, mực tàu */
+        :root {
+            --paper-bg: #F6F0E2;
+            --paper-card: #FAF5E8;
+            --paper-dark: #EAE0C8;
+            --cinnabar: #8E1E19;
+            --cinnabar-deep: #5C110E;
+            --cinnabar-bright: #B82923;
+            --imperial-gold: #B68B3A;
+            --imperial-gold-light: #DFC384;
+            --ink-black: #241914;
+            --ink-muted: #5A493E;
+            --jade-green: #2F5243;
+        }
+
+        body {
+            font-family: 'Noto Serif', Georgia, serif;
+            background-color: var(--paper-bg);
+            color: var(--ink-black);
+            background-image:
+                radial-gradient(rgba(182, 139, 58, 0.13) 1px, transparent 0),
+                radial-gradient(rgba(142, 30, 25, 0.06) 1px, transparent 0);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+            overflow-x: hidden;
+        }
+
+        .font-imperial {
+            font-family: 'Playfair Display', 'Cormorant Garamond', serif;
+        }
+
+        /* Khung viền cung đình mạ kim & triện son */
+        .palace-frame {
+            background-color: var(--paper-card);
+            border: 2px solid var(--imperial-gold);
+            box-shadow:
+                0 6px 24px rgba(36, 25, 20, 0.09),
+                inset 0 0 0 4px var(--paper-card),
+                inset 0 0 0 5px rgba(182, 139, 58, 0.45);
+            position: relative;
+        }
+
+        .palace-frame-crimson {
+            background-color: var(--paper-card);
+            border: 2px solid var(--cinnabar);
+            box-shadow:
+                0 8px 28px rgba(92, 17, 14, 0.14),
+                inset 0 0 0 4px var(--paper-card),
+                inset 0 0 0 5px rgba(142, 30, 25, 0.35);
+            position: relative;
+        }
+
+        .corner-ornament::before,
+        .corner-ornament::after {
+            content: "❖";
+            position: absolute;
+            color: var(--imperial-gold);
+            font-size: 13px;
+            line-height: 1;
+            pointer-events: none;
+        }
+        .corner-ornament::before { top: 8px; left: 10px; }
+        .corner-ornament::after { top: 8px; right: 10px; }
+
+        /* Ấn triện vuông đỏ chu sa */
+        .red-seal {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1.5px solid #A61C17;
+            color: #A61C17;
+            background-color: rgba(166, 28, 23, 0.07);
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            padding: 1px 7px;
+            border-radius: 3px;
+            box-shadow: inset 0 0 2px rgba(166, 28, 23, 0.3);
+            text-transform: uppercase;
+            font-size: 0.72rem;
+        }
+
+        .red-seal-solid {
+            background-color: #9A1B15;
+            color: #FAF3E3;
+            border: 1px solid #DFC384;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 0.72rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+        }
+
+        .btn-imperial {
+            background: linear-gradient(180deg, #9E231D 0%, #6E130F 100%);
+            color: #F9EED6;
+            border: 1.5px solid #D8B467;
+            box-shadow: 0 3px 10px rgba(92, 17, 14, 0.25);
+            transition: all 0.2s ease;
+        }
+        .btn-imperial:hover {
+            background: linear-gradient(180deg, #B32922 0%, #821712 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 5px 14px rgba(92, 17, 14, 0.35);
+        }
+
+        .btn-gold {
+            background: linear-gradient(180deg, #F7E8C3 0%, #E3C788 100%);
+            color: #4A1C13;
+            border: 1.5px solid #9E7428;
+            box-shadow: 0 2px 6px rgba(74, 28, 19, 0.14);
+            transition: all 0.2s ease;
+        }
+        .btn-gold:hover {
+            background: linear-gradient(180deg, #FCF1D6 0%, #ECD399 100%);
+            transform: translateY(-1px);
+        }
+
+        /* Thẻ điều hướng kiểu bài gỗ / ngọc bội */
+        .nav-tablet {
+            background-color: #EFE5CE;
+            border: 1px solid #C5A25D;
+            color: #4E3427;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        .nav-tablet:hover {
+            background-color: #E5D5B3;
+            border-color: #8E1E19;
+            color: #8E1E19;
+        }
+        .nav-tablet.active {
+            background: linear-gradient(180deg, #8E1E19 0%, #63110D 100%);
+            color: #FAF0D7;
+            border-color: #DFC384;
+            box-shadow: 0 3px 10px rgba(142, 30, 25, 0.28);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #EAE0C8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #9E7428;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8E1E19;
+        }
+
+        @keyframes unrollScroll {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-unroll {
+            animation: unrollScroll 0.28s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#8E1E19] selection:text-[#FAF5E8]">
+
+    <!-- Hộp Thông Báo Triều Đình -->
+    <div id="imperial-toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-3 sm:px-0"></div>
+
+    <!-- Cửa Xác Nhận Nghi Thức -->
+    <div id="confirm-modal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-black/65 p-4">
+        <div class="palace-frame-crimson max-w-md w-full rounded-xl p-6 text-center animate-unroll">
+            <div class="text-[#8E1E19] text-2xl mb-2"><i class="fa-solid fa-scroll"></i></div>
+            <h3 id="confirm-title" class="font-imperial text-xl font-bold text-[#8E1E19] mb-2">Thánh Dụ Xác Nhận</h3>
+            <p id="confirm-message" class="text-sm text-[#3E2C23] leading-relaxed mb-6">Quý nhân có chắc chắn muốn thực hiện nghi thức này chăng?</p>
+            <div class="flex justify-center gap-3">
+                <button type="button" id="confirm-cancel-btn" class="btn-gold px-5 py-2 rounded-lg font-semibold text-sm cursor-pointer">Bãi Bỏ</button>
+                <button type="button" id="confirm-ok-btn" class="btn-imperial px-5 py-2 rounded-lg font-semibold text-sm cursor-pointer">Tuân Chỉ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MÀN HÌNH 1: CỔNG NGỌ MÔN (KHAI DANH NHẬP CUNG & XUẤT BẢN ĐỒ)          -->
+    <!-- ===================================================================== -->
+    <section id="palace-gate-screen" class="min-h-screen flex items-center justify-center p-4 sm:p-6 relative overflow-hidden">
+        <!-- Họa tiết vòng bát quái cung đình chìm -->
+        <div class="absolute inset-0 pointer-events-none opacity-15 flex items-center justify-center">
+            <div class="w-[620px] h-[620px] rounded-full border-[14px] border-[#8E1E19] flex items-center justify-center">
+                <div class="w-[540px] h-[540px] rounded-full border-4 border-[#B68B3A] flex items-center justify-center">
+                    <div class="w-[440px] h-[440px] rounded-full border-2 border-dashed border-[#8E1E19]"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="palace-frame-crimson max-w-xl w-full rounded-xl p-6 sm:p-10 text-center z-10 corner-ornament">
+            <div class="inline-block bg-[#7D1612] border-2 border-[#DFC384] px-6 py-2.5 rounded-lg shadow-md mb-5">
+                <span class="text-xs tracking-[0.28em] text-[#DFC384] uppercase block font-semibold">Hoàng Thất Họ Tiêu</span>
+                <h1 class="font-imperial text-2xl sm:text-4xl font-extrabold text-[#FFF7E2] tracking-wider mt-0.5">
+                    XUYẾN QUAN NHIÊU QUỐC
+                </h1>
+            </div>
+
+            <div class="flex items-center justify-center gap-3 my-3 text-[#B68B3A]">
+                <span class="h-[1px] w-14 bg-[#B68B3A]"></span>
+                <span class="red-seal">Tử Cấm Thành Sổ Bộ</span>
+                <span class="h-[1px] w-14 bg-[#B68B3A]"></span>
+            </div>
+
+            <p class="text-sm sm:text-base text-[#4A382E] leading-relaxed italic mt-3 mb-6 px-2">
+                "Hoàng quyền giao thoa, lục cung khai môn tuyển tú. Chư vị quý nhân xin hãy trình danh xưng và mã khế ước để bước qua cổng Ngọ Môn, lưu danh vào kim sách triều đình."
+            </p>
+
+            <!-- Biểu mẫu Khai danh / Hồi cung -->
+            <div class="bg-[#F2E9D5] border border-[#C6A461] rounded-lg p-5 text-left space-y-4 shadow-inner">
+                <div>
+                    <label for="noble-alias-input" class="block text-xs font-bold uppercase tracking-wider text-[#6E130F] mb-1.5">
+                        <i class="fa-solid fa-feather-pointed mr-1"></i> Danh Xưng Quý Nhân
+                    </label>
+                    <input
+                        type="text"
+                        id="noble-alias-input"
+                        placeholder="Ví dụ: Thẩm Thanh Uyển, Cố Trường An..."
+                        class="w-full px-3.5 py-2.5 bg-[#FAF5E8] border border-[#B68B3A] rounded-lg text-[#241914] text-sm focus:outline-none focus:border-[#8E1E19] focus:ring-1 focus:ring-[#8E1E19]"
+                    >
+                </div>
+
+                <div>
+                    <label for="noble-passcode-input" class="block text-xs font-bold uppercase tracking-wider text-[#6E130F] mb-1.5">
+                        <i class="fa-solid fa-key mr-1"></i> Mã Khế Ước Cá Nhân
+                    </label>
+                    <input
+                        type="password"
+                        id="noble-passcode-input"
+                        placeholder="Nhập mật khẩu khế ước để giữ trọn hồ sơ khi hồi cung..."
+                        class="w-full px-3.5 py-2.5 bg-[#FAF5E8] border border-[#B68B3A] rounded-lg text-[#241914] text-sm focus:outline-none focus:border-[#8E1E19] focus:ring-1 focus:ring-[#8E1E19]"
+                    >
+                    <p class="text-[11px] text-[#6B574B] mt-1.5 leading-relaxed">
+                        * Khi quay lại lần sau, chỉ cần nhập đúng Danh Xưng cùng Mã Khế Ước, toàn bộ nhân vật và phủ đệ do quý nhân lập ra sẽ tự động hiện diện nguyên vẹn.
+                    </p>
+                </div>
+
+                <div class="pt-1 flex flex-col sm:flex-row gap-3">
+                    <button type="button" id="btn-enter-palace" class="btn-imperial flex-1 py-3 px-5 rounded-lg font-imperial font-bold text-base tracking-wide flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-torii-gate"></i>
+                        <span>Khai Danh Nhập Cung</span>
+                    </button>
+                    <button type="button" id="btn-quick-seal" class="btn-gold py-3 px-4 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer" title="Dùng Ấn Tín Tạm Thời">
+                        <i class="fa-solid fa-stamp text-[#8E1E19]"></i>
+                        <span>Ấn Tín Nhanh</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Nút Xuất Tệp Website & Sao Chép Mã Nguồn ngay tại cổng -->
+            <div class="mt-5 pt-4 border-t border-[#D8C7A6] flex flex-wrap items-center justify-center gap-2.5">
+                <button type="button" onclick="exportStandaloneHtmlFile()" class="btn-gold px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-file-export text-[#8E1E19]"></i>
+                    <span>Xuất Tệp Website (.html)</span>
+                </button>
+                <button type="button" onclick="copyFullSourceCode()" class="btn-gold px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-copy text-[#8E1E19]"></i>
+                    <span>Sao Chép Mã Nguồn</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MÀN HÌNH 2: NỘI ĐIỆN TỬ CẤM THÀNH (GIAO DIỆN CHÍNH)                  -->
+    <!-- ===================================================================== -->
+    <div id="inner-palace-app" class="hidden flex-1 flex flex-col">
+
+        <!-- Thượng Triều Header -->
+        <header class="bg-gradient-to-r from-[#5E110D] via-[#831914] to-[#5E110D] text-[#FAF0D7] border-b-2 border-[#DFC384] shadow-lg sticky top-0 z-40">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+                <!-- Quốc Hiệu -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="switchMainTab('tab-history')">
+                    <div class="w-10 h-10 rounded-full bg-[#FAF0D7] border-2 border-[#DFC384] flex items-center justify-center text-[#8E1E19] font-imperial font-extrabold text-lg shadow-inner shrink-0">
+                        Tiêu
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="font-imperial text-lg sm:text-xl font-bold tracking-wider text-[#FFF6DF]">XUYẾN QUAN NHIÊU QUỐC</h1>
+                            <span class="hidden md:inline-block text-[10px] px-2 py-0.5 border border-[#DFC384]/60 rounded text-[#DFC384] uppercase tracking-widest">Tử Cấm Thành</span>
+                        </div>
+                        <p class="text-[11px] text-[#E6CFA0] italic">Hoàng Thất Phả Hệ & Sổ Bộ Lục Cung</p>
+                    </div>
+                </div>
+
+                <!-- Thẻ Bài Quý Nhân & Các Nút Hành Động -->
+                <div class="flex items-center gap-2 flex-wrap">
+                    <div class="bg-[#490B08]/90 border border-[#DFC384]/70 rounded-lg px-3 py-1.5 flex items-center gap-2">
+                        <i class="fa-solid fa-id-badge text-[#DFC384]"></i>
+                        <div class="text-xs">
+                            <span class="text-[#DFC384]/80 hidden sm:inline">Quý Nhân: </span>
+                            <strong id="header-noble-name" class="text-[#FFF8E7] font-semibold">Khách Quý</strong>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="openCreateManorModal()" class="btn-gold px-3 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-gopuram"></i>
+                        <span class="hidden md:inline">Khai Phủ Lập Gia</span>
+                        <span class="md:hidden">Lập Phủ</span>
+                    </button>
+
+                    <button type="button" onclick="openCreateCharacterModal()" class="btn-gold px-3 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-scroll"></i>
+                        <span class="hidden sm:inline">Lập Hồ Sơ Mới</span>
+                        <span class="sm:hidden">Lập Hồ Sơ</span>
+                    </button>
+
+                    <button type="button" onclick="exportStandaloneHtmlFile()" class="btn-gold px-3 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer" title="Xuất tệp HTML hoàn chỉnh kèm dữ liệu hiện tại">
+                        <i class="fa-solid fa-file-export text-[#8E1E19]"></i>
+                        <span class="hidden xl:inline">Xuất Tệp (.html)</span>
+                    </button>
+
+                    <button type="button" onclick="leavePalaceGate()" title="Rời Cổng Cung" class="px-2.5 py-2 rounded-lg border border-[#DFC384]/50 text-[#DFC384] hover:bg-[#450B08] text-xs cursor-pointer">
+                        <i class="fa-solid fa-door-open"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Thanh Điều Hướng Thẻ Bài Cổ Phong -->
+            <nav class="bg-[#F2E8D0] border-t border-[#C5A25D] px-2 sm:px-6 py-2 shadow-inner overflow-x-auto">
+                <div class="max-w-7xl mx-auto flex items-center gap-1.5 sm:gap-2 min-w-max">
+                    <button type="button" data-tab="tab-history" onclick="switchMainTab('tab-history')" class="nav-tablet active px-3.5 py-2 rounded-md text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-landmark-dome"></i>
+                        <span>Quốc Sử (Hình Thành)</span>
+                    </button>
+                    <button type="button" data-tab="tab-palaces" onclick="switchMainTab('tab-palaces')" class="nav-tablet px-3.5 py-2 rounded-md text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-chess-rook"></i>
+                        <span>Sơ Đồ Cung Điện & Phủ Đệ</span>
+                    </button>
+                    <button type="button" data-tab="tab-roster" onclick="switchMainTab('tab-roster')" class="nav-tablet px-3.5 py-2 rounded-md text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-book-bookmark"></i>
+                        <span>Sổ Bộ Nhân Vật</span>
+                    </button>
+                    <button type="button" data-tab="tab-my-chars" onclick="switchMainTab('tab-my-chars')" class="nav-tablet px-3.5 py-2 rounded-md text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-id-card-clip"></i>
+                        <span>Hồ Sơ Của Bổn Nhân</span>
+                        <span id="my-chars-count-badge" class="ml-1 px-1.5 py-0.2 bg-[#8E1E19] text-[#FAF5E8] rounded-full text-[10px]">0</span>
+                    </button>
+                    <button type="button" data-tab="tab-ranks" onclick="switchMainTab('tab-ranks')" class="nav-tablet px-3.5 py-2 rounded-md text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-crown"></i>
+                        <span>Hoàng Tộc Phả Hệ</span>
+                    </button>
+                    <button type="button" data-tab="tab-etiquette" onclick="switchMainTab('tab-etiquette')" class="nav-tablet px-3.5 py-2 rounded-md text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-fan"></i>
+                        <span>Lễ Nghi Xưng Hô</span>
+                    </button>
+                    <button type="button" data-tab="tab-rules" onclick="switchMainTab('tab-rules')" class="nav-tablet px-3.5 py-2 rounded-md text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                        <span>Thể Lệ Tích Tiền & Thăng Phẩm</span>
+                    </button>
+                </div>
+            </nav>
+        </header>
+
+        <!-- NỘI DUNG CÁC ĐIỆN MỤC -->
+        <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-8">
+
+            <!-- =============================================================== -->
+            <!-- MỤC 1: QUỐC SỬ (HÌNH THÀNH)                                    -->
+            <!-- =============================================================== -->
+            <section id="tab-history" class="tab-panel animate-unroll space-y-6">
+                <div class="palace-frame-crimson rounded-xl p-6 sm:p-10 corner-ornament">
+                    <div class="text-center max-w-3xl mx-auto mb-8">
+                        <span class="red-seal mb-2">Quốc Sử Ký Sự</span>
+                        <h2 class="font-imperial text-2xl sm:text-4xl font-extrabold text-[#8E1E19] tracking-wide">
+                            KHỞI NGUYÊN XUYẾN QUAN NHIÊU QUỐC
+                        </h2>
+                        <div class="flex items-center justify-center gap-3 mt-3 text-[#B68B3A]">
+                            <span class="h-[1px] w-16 bg-[#B68B3A]"></span>
+                            <i class="fa-solid fa-dragon text-sm"></i>
+                            <span class="h-[1px] w-16 bg-[#B68B3A]"></span>
+                        </div>
+                    </div>
+
+                    <div class="max-w-4xl mx-auto bg-[#FAF6EC] border border-[#D8C49E] rounded-lg p-5 sm:p-8 shadow-inner space-y-5 text-[#2B1E18] text-base sm:text-[17px] leading-[1.9] text-justify">
+                        <p class="first-letter:text-4xl first-letter:font-imperial first-letter:font-bold first-letter:text-[#8E1E19] first-letter:mr-1.5 first-letter:float-left">
+                            Năm thứ XX triều Xuyến Quan Nhiêu, hoàng quyền suy yếu, triều đình phân hóa khi Tiên Đế lâm trọng bệnh mà ngôi vị Đông Cung vẫn còn bỏ ngỏ. Trước cảnh triều chính rối ren, hoàng thất buộc phải tính đến đường liên hôn nhằm giữ yên bờ cõi. Trung Cung Hoàng Hậu đương triều vốn là Ôn Thị — công chúa nước Mông gả sang để duy trì hòa hiếu giữa hai quốc gia. Thế nhưng năm năm trôi qua, hậu vị vẫn không sinh hạ được đích tử, khiến ngoại thích dần lung lay, còn thế lực các hoàng tử thì âm thầm trỗi dậy.
+                        </p>
+                        <p>
+                            Cuối cùng, ngôi báu rơi vào tay Nhị Hoàng Tử, khi ấy chỉ mới đôi mươi. Tưởng chừng tân đế đăng cơ sẽ mở ra thời thế mới, nào ngờ từ đây, một màn tranh đoạt thâm sâu bậc nhất chốn cung đình lại chính thức bắt đầu.
+                        </p>
+                        <p>
+                            Mẫu phi của tân đế từng giữ ngôi Hoàng Quý Phi, địa vị chỉ dưới một người mà trên vạn người. Năm xưa, bà vốn có cơ hội bước lên ngôi vị Trung Cung, nhưng vì đại cục xã tắc mà phải nhường lại phượng ấn cho công chúa nước Mông. Ấm ức tích tụ theo năm tháng, cộng thêm sự lạnh nhạt của bậc quân vương, khiến bà uất ức mà qua đời khi Nhị Hoàng Tử còn chưa trưởng thành. Cái chết ấy trở thành vết hằn không thể xóa nhòa trong lòng vị hoàng đế trẻ tuổi.
+                        </p>
+                        <p>
+                            Trong khi đó, Đại Hoàng Tử vốn là Thái Tử chính thống được Tiên Đế lập nên từ sớm, tài đức vẹn toàn, lại có cữu phụ là Nhiếp Chính Vương nắm giữ binh quyền phương Bắc chống lưng. Thế nhưng, ngay trước thời điểm cục diện ngã ngũ, Thái Tử đột ngột mắc trọng bệnh rồi băng hà, khiến triều cục đảo lộn chỉ sau một đêm. Nhị Hoàng Tử nhờ vậy mà thuận thế đăng cơ, song lời đồn về cái chết của vị Thái Tử năm xưa vẫn âm ỉ lan truyền khắp kinh thành.
+                        </p>
+                        <p>
+                            Chưa kịp ổn định triều cương, tin dữ đã truyền về: Nhiếp Chính Vương mang đại binh từ phương Bắc hồi kinh, lấy danh nghĩa phò tá tân đế nhưng thực chất là để dò xét hư thực và tìm hiểu chân tướng cái chết của cháu ruột. Trước sức ép từ ngoại binh lẫn nội triều, vị hoàng đế trẻ tuổi buộc phải hạ chiếu mở đại môn Tử Cấm Thành, tuyển chọn tú nữ từ khắp các gia tộc danh giá nhập cung, vừa để an ủi lòng người, vừa mượn thế lực hậu cung nhằm cân bằng quyền lực với bậc hoàng thúc nắm giữ binh quyền.
+                        </p>
+                        <p class="font-semibold text-[#6E130F] italic border-l-4 border-[#8E1E19] pl-4 py-1 bg-[#F3E9D2]/60 rounded-r">
+                            Từ đây, hậu cung Xuyến Quan Nhiêu Quốc chính thức dậy sóng. Kẻ mang dã tâm bước vào hoàng thành, người gánh trên vai vinh nhục gia tộc, cũng có kẻ chỉ vô tình bị cuốn vào vòng xoáy quyền mưu. Giữa chốn thâm cung tường son ngói vàng, một bước sai liền vạn kiếp bất phục — ai sẽ là người đứng vững đến cuối cùng?
+                        </p>
+                    </div>
+
+                    <!-- Thống kê cục diện -->
+                    <div class="max-w-4xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-7">
+                        <div class="bg-[#EFE4CC] border border-[#C6A461] rounded-lg p-3.5 text-center">
+                            <div class="text-xs text-[#6B574B] uppercase">Hoàng Tộc Quốc Tính</div>
+                            <div class="font-imperial text-xl font-bold text-[#8E1E19] mt-1">Họ Tiêu</div>
+                        </div>
+                        <div class="bg-[#EFE4CC] border border-[#C6A461] rounded-lg p-3.5 text-center">
+                            <div class="text-xs text-[#6B574B] uppercase">Ngôi Vị Trung Cung</div>
+                            <div class="font-imperial text-xl font-bold text-[#8E1E19] mt-1">Đang Bỏ Trống</div>
+                        </div>
+                        <div class="bg-[#EFE4CC] border border-[#C6A461] rounded-lg p-3.5 text-center">
+                            <div class="text-xs text-[#6B574B] uppercase">Phủ Đệ Tự Lập</div>
+                            <div id="history-total-manors" class="font-imperial text-xl font-bold text-[#8E1E19] mt-1">0 Phủ</div>
+                        </div>
+                        <div class="bg-[#EFE4CC] border border-[#C6A461] rounded-lg p-3.5 text-center">
+                            <div class="text-xs text-[#6B574B] uppercase">Nhân Vật Trong Sổ</div>
+                            <div id="history-total-oc" class="font-imperial text-xl font-bold text-[#2F5243] mt-1">0 Vị</div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-8">
+                        <button type="button" onclick="switchMainTab('tab-palaces')" class="btn-imperial px-8 py-3.5 rounded-lg font-imperial font-bold text-base sm:text-lg tracking-wider inline-flex items-center gap-3 cursor-pointer">
+                            <span>Tiến Vào Lục Cung & Phủ Đệ</span>
+                            <i class="fa-solid fa-arrow-right-long"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- MỤC 2: SƠ ĐỒ CUNG ĐIỆN & PHỦ ĐỆ (KHU A, KHU B, KHU C)           -->
+            <!-- =============================================================== -->
+            <section id="tab-palaces" class="tab-panel hidden animate-unroll space-y-6">
+                <div class="palace-frame rounded-xl p-5 sm:p-6">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#D8C5A0] pb-4">
+                        <div>
+                            <span class="red-seal mb-1">Bản Đồ Tử Cấm Thành & Kinh Thành</span>
+                            <h2 class="font-imperial text-2xl sm:text-3xl font-bold text-[#8E1E19]">
+                                SƠ ĐỒ CUNG ĐIỆN & PHỦ ĐỆ GIA TỘC
+                            </h2>
+                            <p class="text-xs sm:text-sm text-[#5A493E] mt-1">
+                                Bấm vào từng cung điện hoặc phủ đệ để xem thế cục, điện phụ và danh sách nhân vật đang ngự. Quý nhân cũng có thể khai phủ lập gia mới.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <button type="button" onclick="openCreateManorModal()" class="btn-imperial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+                                <i class="fa-solid fa-gopuram"></i>
+                                <span>Lập Phủ Đệ Mới</span>
+                            </button>
+                            <div class="relative flex-1 sm:flex-initial">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-[#8E1E19] text-xs"></i>
+                                <input
+                                    type="text"
+                                    id="palace-search-input"
+                                    oninput="renderPalaceGrid()"
+                                    placeholder="Tra cứu tên cung, phủ, nhân vật..."
+                                    class="pl-8 pr-3 py-2 bg-[#FAF5E8] border border-[#B68B3A] rounded-lg text-xs sm:text-sm focus:outline-none focus:border-[#8E1E19] w-full sm:w-56"
+                                >
+                            </div>
+                            <select id="palace-zone-filter" onchange="renderPalaceGrid()" class="px-3 py-2 bg-[#FAF5E8] border border-[#B68B3A] rounded-lg text-xs sm:text-sm font-semibold text-[#4A2E23] focus:outline-none focus:border-[#8E1E19]">
+                                <option value="ALL">Toàn Bộ Cung & Phủ</option>
+                                <option value="INNER">Khu A: 16 Cung Nội Đình</option>
+                                <option value="OUTER">Khu B: 3 Vương Phủ Hoàng Thất</option>
+                                <option value="CUSTOM">Khu C: Phủ Đệ Gia Tộc Tự Lập</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-3 text-xs text-[#5A493E]">
+                        <span class="font-bold text-[#4A2E23]">Chú giải ấn tín:</span>
+                        <span class="inline-flex items-center gap-1"><span class="red-seal">Mở Tuyển</span> Chưa có người định thân</span>
+                        <span class="inline-flex items-center gap-1"><span class="red-seal">Đã Có</span> Đã có nhân vật định thân</span>
+                        <span class="inline-flex items-center gap-1"><span class="red-seal-solid">Tự Lập</span> Phủ đệ gia tộc do người chơi khai lập</span>
+                    </div>
+                </div>
+
+                <!-- KHUNG CHI TIẾT CUNG ĐIỆN / PHỦ ĐỆ ĐANG CHỌN -->
+                <div id="selected-palace-detail" class="hidden palace-frame-crimson rounded-xl p-5 sm:p-7 animate-unroll">
+                    <div class="flex flex-wrap items-start justify-between gap-4 border-b-2 border-[#D8C298] pb-4 mb-5">
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span id="detail-palace-zone" class="red-seal">Hậu Cung Tử Cấm Thành</span>
+                                <span id="detail-palace-status-badge"></span>
+                            </div>
+                            <h3 id="detail-palace-name" class="font-imperial text-2xl sm:text-3xl font-extrabold text-[#8E1E19] mt-1.5">
+                                Tên Cung Điện
+                            </h3>
+                            <p id="detail-palace-subhalls" class="text-xs sm:text-sm text-[#5A493E] mt-1 font-medium"></p>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <button type="button" id="detail-create-oc-btn" class="btn-imperial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+                                <i class="fa-solid fa-feather-pointed"></i>
+                                <span>Lập Hồ Sơ Tại Đây</span>
+                            </button>
+                            <button type="button" onclick="closePalaceDetail()" class="btn-gold px-3 py-2 rounded-lg text-xs sm:text-sm font-bold cursor-pointer">
+                                <i class="fa-solid fa-xmark"></i> Đóng
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Thế Cục & Mối Quan Hệ Tại Cung / Phủ -->
+                    <div class="bg-[#F3E9D2] border border-[#C9A660] rounded-lg p-4 sm:p-5 mb-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h4 class="font-imperial font-bold text-base sm:text-lg text-[#6E130F] flex items-center gap-2">
+                                <i class="fa-solid fa-diagram-project text-[#8E1E19]"></i>
+                                <span>Thế Cục & Mối Quan Hệ Tại Đây</span>
+                            </h4>
+                            <button type="button" onclick="toggleEditPalaceLore()" class="text-xs font-bold text-[#8E1E19] hover:underline flex items-center gap-1 cursor-pointer">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                                <span>Bổ Sung Ghi Chú Thế Cục</span>
+                            </button>
+                        </div>
+
+                        <p id="detail-palace-plot-text" class="text-sm text-[#36261E] leading-relaxed whitespace-pre-line"></p>
+
+                        <div id="edit-palace-plot-box" class="hidden mt-3 pt-3 border-t border-[#D3B882] space-y-2.5">
+                            <textarea id="palace-plot-textarea" rows="3" class="w-full p-3 bg-[#FAF5E8] border border-[#B68B3A] rounded text-sm text-[#241914] focus:outline-none focus:border-[#8E1E19]" placeholder="Ghi lại thế cục, quan hệ hoặc diễn biến tại cung/phủ này..."></textarea>
+                            <div class="flex justify-end gap-2">
+                                <button type="button" onclick="toggleEditPalaceLore()" class="btn-gold px-3 py-1.5 rounded text-xs font-semibold cursor-pointer">Hủy Bỏ</button>
+                                <button type="button" onclick="savePalaceCustomPlot()" class="btn-imperial px-4 py-1.5 rounded text-xs font-semibold cursor-pointer">Lưu Thế Cục</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Danh Sách Nhân Vật Tại Cung / Phủ Này -->
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="font-imperial font-bold text-lg sm:text-xl text-[#8E1E19] flex items-center gap-2">
+                                <i class="fa-solid fa-users-rectangle"></i>
+                                <span>Sổ Bộ Nhân Vật Đang Ngự / Trú Tại Đây</span>
+                                <span id="detail-palace-oc-count" class="red-seal ml-1">0 Vị</span>
+                            </h4>
+                        </div>
+                        <div id="detail-palace-oc-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                    </div>
+                </div>
+
+                <!-- 3 KHU VỰC: KHU A (16 CUNG), KHU B (3 VƯƠNG PHỦ), KHU C (PHỦ ĐỆ TỰ LẬP) -->
+                <div id="palaces-sections-container" class="space-y-8">
+                    <div id="zone-inner-wrapper">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="red-seal-solid text-sm px-3 py-1">Khu A</span>
+                            <h3 class="font-imperial text-xl sm:text-2xl font-bold text-[#6E130F]">
+                                Hậu Cung Tử Cấm Thành (Thập Lục Cung Điện)
+                            </h3>
+                            <span class="h-[1px] flex-1 bg-[#C7A663]"></span>
+                        </div>
+                        <div id="inner-palaces-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+                    </div>
+
+                    <div id="zone-outer-wrapper">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="red-seal-solid text-sm px-3 py-1">Khu B</span>
+                            <h3 class="font-imperial text-xl sm:text-2xl font-bold text-[#6E130F]">
+                                Hoàng Thất & Vương Phủ Ngoại Đình
+                            </h3>
+                            <span class="h-[1px] flex-1 bg-[#C7A663]"></span>
+                        </div>
+                        <div id="outer-palaces-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+                    </div>
+
+                    <div id="zone-custom-wrapper">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                            <div class="flex items-center gap-3 flex-1">
+                                <span class="red-seal-solid text-sm px-3 py-1">Khu C</span>
+                                <h3 class="font-imperial text-xl sm:text-2xl font-bold text-[#6E130F]">
+                                    Phủ Đệ Gia Tộc Tự Lập (Khai Phủ Lập Gia)
+                                </h3>
+                                <span class="h-[1px] flex-1 bg-[#C7A663]"></span>
+                            </div>
+                            <button type="button" onclick="openCreateManorModal()" class="btn-gold px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                                <i class="fa-solid fa-plus"></i>
+                                <span>Khai Phủ Mới</span>
+                            </button>
+                        </div>
+                        <div id="custom-palaces-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- MỤC 3: SỔ BỘ NHÂN VẬT CÔNG KHAI                                 -->
+            <!-- =============================================================== -->
+            <section id="tab-roster" class="tab-panel hidden animate-unroll space-y-6">
+                <div class="palace-frame-crimson rounded-xl p-6 sm:p-8 corner-ornament">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#D8C5A0] pb-5 mb-6">
+                        <div>
+                            <span class="red-seal mb-1">Kim Sách Triều Đình</span>
+                            <h2 class="font-imperial text-2xl sm:text-3xl font-bold text-[#8E1E19]">
+                                SỔ BỘ NHÂN VẬT CÔNG KHAI
+                            </h2>
+                            <p class="text-xs sm:text-sm text-[#5A493E] mt-1">
+                                Toàn bộ hồ sơ nhân vật được tạo tại Hậu Cung, Vương Phủ và các Phủ Đệ Gia Tộc đều hiển thị công khai tại đây.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <div class="relative flex-1 sm:flex-initial">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-[#8E1E19] text-xs"></i>
+                                <input
+                                    type="text"
+                                    id="roster-search-input"
+                                    oninput="renderPublicRoster()"
+                                    placeholder="Tìm tên, hiệu/hào, nghi vị..."
+                                    class="pl-8 pr-3 py-2 bg-[#FAF5E8] border border-[#B68B3A] rounded-lg text-xs sm:text-sm focus:outline-none focus:border-[#8E1E19] w-full sm:w-56"
+                                >
+                            </div>
+                            <select id="roster-palace-filter" onchange="renderPublicRoster()" class="px-3 py-2 bg-[#FAF5E8] border border-[#B68B3A] rounded-lg text-xs sm:text-sm font-semibold text-[#4A2E23] focus:outline-none focus:border-[#8E1E19]">
+                                <option value="ALL">Tất Cả Chỗ Ngụ</option>
+                            </select>
+                            <button type="button" onclick="openCreateCharacterModal()" class="btn-imperial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+                                <i class="fa-solid fa-feather-pointed"></i>
+                                <span>Lập Hồ Sơ Mới</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="public-roster-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- MỤC 4: HỒ SƠ CỦA BỔN NHÂN                                       -->
+            <!-- =============================================================== -->
+            <section id="tab-my-chars" class="tab-panel hidden animate-unroll space-y-6">
+                <div class="palace-frame-crimson rounded-xl p-6 sm:p-8 corner-ornament">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#D8C5A0] pb-5 mb-6">
+                        <div>
+                            <span class="red-seal mb-1">Kim Sách Cá Nhân</span>
+                            <h2 class="font-imperial text-2xl sm:text-3xl font-bold text-[#8E1E19]">
+                                HỒ SƠ NHÂN VẬT & PHỦ ĐỆ CỦA BỔN NHÂN
+                            </h2>
+                            <p class="text-xs sm:text-sm text-[#5A493E] mt-1">
+                                Quy tụ các nhân vật và phủ đệ do quý nhân <strong id="my-chars-owner-label" class="text-[#8E1E19]">...</strong> khởi tạo. Mọi dữ liệu đều được lưu bền vững và tự động hiện diện lại khi đăng nhập bằng đúng Danh Xưng & Mã Khế Ước.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 shrink-0">
+                            <button type="button" onclick="openCreateManorModal()" class="btn-gold px-4 py-2.5 rounded-lg font-bold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer">
+                                <i class="fa-solid fa-gopuram"></i>
+                                <span>Khai Phủ Mới</span>
+                            </button>
+                            <button type="button" onclick="openCreateCharacterModal()" class="btn-imperial px-5 py-2.5 rounded-lg font-bold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer">
+                                <i class="fa-solid fa-plus"></i>
+                                <span>Lập Hồ Sơ Nhân Vật</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="my-manors-section" class="mb-8 hidden">
+                        <h3 class="font-imperial text-lg font-bold text-[#6E130F] mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-gopuram text-[#8E1E19]"></i>
+                            <span>Phủ Đệ Gia Tộc Do Bổn Nhân Khai Lập</span>
+                        </h3>
+                        <div id="my-manors-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                    </div>
+
+                    <div>
+                        <h3 class="font-imperial text-lg font-bold text-[#6E130F] mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-id-card-clip text-[#8E1E19]"></i>
+                            <span>Danh Sách Nhân Vật Thuộc Quyền Bổn Nhân</span>
+                        </h3>
+                        <div id="my-characters-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- MỤC 5: HOÀNG TỘC PHẢ HỆ                                          -->
+            <!-- =============================================================== -->
+            <section id="tab-ranks" class="tab-panel hidden animate-unroll space-y-6">
+                <div class="palace-frame-crimson rounded-xl p-6 sm:p-9 corner-ornament">
+                    <div class="text-center max-w-3xl mx-auto mb-8">
+                        <span class="red-seal mb-2">Phả Hệ Hoàng Thất Họ Tiêu</span>
+                        <h2 class="font-imperial text-2xl sm:text-3xl font-extrabold text-[#8E1E19]">
+                            TÔN TI TRẬT TỰ & CẤP BẬC NGHI VỊ
+                        </h2>
+                        <p class="text-xs sm:text-sm text-[#5A493E] mt-2">
+                            Hệ thống nghi vị và thân phận chính thức của Xuyến Quan Nhiêu Quốc.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-[#FAF6EC] border border-[#C9A660] rounded-lg p-5">
+                            <h3 class="font-imperial text-lg font-bold text-[#8E1E19] border-b border-[#DEC9A1] pb-2 mb-3">
+                                <i class="fa-solid fa-crown mr-1.5"></i> Bậc Tôn Quý & Đứng Đầu Tam Cung
+                            </h3>
+                            <ul class="space-y-2.5 text-sm">
+                                <li class="flex items-center justify-between p-2 bg-[#F2E7CE] rounded">
+                                    <span><strong>Hoàng Thái Hậu</strong> — Ngự Từ Ninh Cung</span>
+                                    <span class="red-seal">Tôn Trưởng</span>
+                                </li>
+                                <li class="flex items-center justify-between p-2 bg-[#F2E7CE] rounded">
+                                    <span><strong>Thái Phi</strong> — Ngự Ninh Thọ Cung</span>
+                                    <span class="red-seal">Tôn Trưởng</span>
+                                </li>
+                                <li class="flex items-center justify-between p-2 bg-[#F2E7CE] rounded">
+                                    <span><strong>Hoàng Đế (Hoàng Thượng)</strong> — Ngự Càn Thanh Cung</span>
+                                    <span class="red-seal">Quân Vương</span>
+                                </li>
+                                <li class="flex items-center justify-between p-2 bg-[#F2E7CE] rounded">
+                                    <span><strong>Hoàng Hậu (Trung Cung)</strong> — Khôn Ninh Cung</span>
+                                    <span class="red-seal">Trung Cung</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-[#FAF6EC] border border-[#C9A660] rounded-lg p-5">
+                            <h3 class="font-imperial text-lg font-bold text-[#8E1E19] border-b border-[#DEC9A1] pb-2 mb-3">
+                                <i class="fa-solid fa-fan mr-1.5"></i> Phẩm Trật Phi Tần Hậu Cung
+                            </h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+                                <div class="p-2 bg-[#F2E7CE] rounded flex justify-between"><span><strong>Nhất Phẩm:</strong> Hoàng Quý Phi</span><span class="text-[#8E1E19] font-bold">Thăng dần</span></div>
+                                <div class="p-2 bg-[#F2E7CE] rounded flex justify-between"><span><strong>Nhị Phẩm:</strong> Quý Phi</span><span class="text-[#8E1E19] font-bold">Thăng dần</span></div>
+                                <div class="p-2 bg-[#F2E7CE] rounded flex justify-between"><span><strong>Tam Phẩm:</strong> Phi</span><span class="text-[#8E1E19] font-bold">Thăng dần</span></div>
+                                <div class="p-2 bg-[#F2E7CE] rounded flex justify-between"><span><strong>Tứ Phẩm:</strong> Quý Tần</span><span class="text-[#8E1E19] font-bold">Thăng dần</span></div>
+                                <div class="p-2 bg-[#F2E7CE] rounded flex justify-between"><span><strong>Ngũ Phẩm:</strong> Tần</span><span class="text-[#8E1E19] font-bold">Thăng dần</span></div>
+                                <div class="p-2 bg-[#F2E7CE] rounded flex justify-between"><span><strong>Lục Phẩm:</strong> Quý Nhân</span><span class="text-[#6B574B]">Sơ cấp</span></div>
+                                <div class="p-2 bg-[#F2E7CE] rounded flex justify-between"><span><strong>Thất Phẩm:</strong> Thường Tại</span><span class="text-[#6B574B]">Sơ cấp</span></div>
+                                <div class="p-2 bg-[#F2E7CE] rounded flex justify-between"><span><strong>Bát Phẩm:</strong> Đáp Ứng</span><span class="text-[#6B574B]">Sơ cấp</span></div>
+                                <div class="p-2 bg-[#F2E7CE] rounded flex justify-between sm:col-span-2"><span><strong>Vô Phẩm:</strong> Tú Nữ (Mới nhập cung tuyển tú)</span><span class="text-[#2F5243] font-bold">Khởi đầu</span></div>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#FAF6EC] border border-[#C9A660] rounded-lg p-5">
+                            <h3 class="font-imperial text-lg font-bold text-[#8E1E19] border-b border-[#DEC9A1] pb-2 mb-3">
+                                <i class="fa-solid fa-shield-halved mr-1.5"></i> Thúc Vua, Hoàng Đệ & Hoàng Muội
+                            </h3>
+                            <div class="space-y-3 text-sm text-[#36261E]">
+                                <div>
+                                    <p class="font-bold text-[#6E130F]">1. Nhiếp Chính Vương Phủ (Thúc Vua):</p>
+                                    <p class="pl-3">Nhiếp Chính Vương Gia, Nhiếp Chính Vương Phi, Trắc Phi, Đại Thế Tử, Nhị Thế Tử, Quận Chủ.</p>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-[#6E130F]">2. Đại Vương Gia Phủ (Hoàng Đệ Vua):</p>
+                                    <p class="pl-3">Đại Vương Gia, Đại Vương Phi, Trắc Phi, Thứ Phi, Tiểu Thư / Công Tử.</p>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-[#6E130F]">3. Phủ Hoàng Muội & Hoàng Tự:</p>
+                                    <p class="pl-3">Đại Quận Chúa & Quận Mã; Nhị Quận Chúa & Quận Mã; Hoàng Tử & Công Chúa.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#FAF6EC] border border-[#C9A660] rounded-lg p-5">
+                            <h3 class="font-imperial text-lg font-bold text-[#8E1E19] border-b border-[#DEC9A1] pb-2 mb-3">
+                                <i class="fa-solid fa-scroll mr-1.5"></i> Gia Tộc Triều Thần & Chức Dịch
+                            </h3>
+                            <div class="space-y-2.5 text-sm text-[#36261E]">
+                                <p><strong>Phủ Đệ Gia Tộc Tự Lập:</strong> Quý nhân có thể khai phủ lập gia mới, tạo phủ đệ riêng kèm các viện/sảnh phụ để nhân vật của mình hoặc bằng hữu chọn làm chỗ ngụ.</p>
+                                <p><strong>Chức Dịch Nội Đình & Phủ Đệ:</strong> Gia Chủ, Phu Nhân, Công Tử, Tiểu Thư, Thái Y, Thị Vệ, Ám Vệ, Thái Giám, Cung Nữ, Nha Hoàn, Nhũ Mẫu.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- MỤC 6: LỄ NGHI XƯNG HÔ & KHO TỪ VỰNG CỔ TRANG                   -->
+            <!-- =============================================================== -->
+            <section id="tab-etiquette" class="tab-panel hidden animate-unroll space-y-6">
+                <div class="palace-frame-crimson rounded-xl p-6 sm:p-9 corner-ornament">
+                    <div class="text-center max-w-3xl mx-auto mb-8">
+                        <span class="red-seal mb-2">Cung Quy Lễ Chế</span>
+                        <h2 class="font-imperial text-2xl sm:text-3xl font-extrabold text-[#8E1E19]">
+                            LỄ NGHI XƯNG HÔ & KHO TỪ VỰNG CỔ TRANG
+                        </h2>
+                        <p class="text-xs sm:text-sm text-[#5A493E] mt-2">
+                            Quy chuẩn xưng hô và kho từ vựng cổ trang giúp hành văn trang nhã, đúng mực cung đình Xuyến Quan Nhiêu Quốc.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+                        <div class="bg-[#FAF6EC] border border-[#C9A660] rounded-lg p-5 space-y-2.5 text-sm">
+                            <h3 class="font-imperial font-bold text-lg text-[#8E1E19] border-b border-[#DEC9A1] pb-1.5">
+                                I. Xưng Hô Bậc Tôn Trưởng & Quân Vương
+                            </h3>
+                            <p><strong>Hoàng Đế:</strong> Tự xưng <em>"Trẫm"</em> (với bề tôi/phi tần), <em>"Nhi thần"</em> (với Thái Hậu). Bề dưới gọi <em>"Bệ Hạ"</em>, <em>"Hoàng Thượng"</em>, <em>"Vạn Tuế Gia"</em>.</p>
+                            <p><strong>Hoàng Thái Hậu:</strong> Tự xưng <em>"Ai Gia"</em>. Bề dưới gọi <em>"Thái Hậu Nương Nương"</em>, <em>"Mẫu Hậu"</em> (vua/hậu gọi).</p>
+                            <p><strong>Thái Phi:</strong> Tự xưng <em>"Bổn Cung"</em> hoặc <em>"Ai Gia"</em> (khi đối diện bậc thấp). Bề dưới gọi <em>"Thái Phi Nương Nương"</em>.</p>
+                            <p><strong>Hoàng Hậu:</strong> Tự xưng <em>"Bổn Cung"</em>, <em>"Thần thiếp"</em> (với Vua). Bề dưới gọi <em>"Hoàng Hậu Nương Nương"</em>, <em>"Mẫu Hậu"</em> (con vua gọi).</p>
+                        </div>
+
+                        <div class="bg-[#FAF6EC] border border-[#C9A660] rounded-lg p-5 space-y-2.5 text-sm">
+                            <h3 class="font-imperial font-bold text-lg text-[#8E1E19] border-b border-[#DEC9A1] pb-1.5">
+                                II. Xưng Hô Hậu Phi, Hoàng Tự & Vương Phủ
+                            </h3>
+                            <p><strong>Phi Tần chủ vị (Tần trở lên):</strong> Tự xưng <em>"Bổn Cung"</em> (với người dưới), <em>"Thần thiếp"</em> (với Vua/Thái Hậu). Bề dưới gọi <em>"[Hiệu] + Phi/Tần Nương Nương"</em>.</p>
+                            <p><strong>Phi Tần cấp thấp (Quý Nhân, Thường Tại, Đáp Ứng):</strong> Tự xưng <em>"Tần thiếp"</em>, <em>"Thần thiếp"</em>. Gọi bậc trên là <em>"Nương Nương"</em>.</p>
+                            <p><strong>Thân Vương / Vương Gia:</strong> Tự xưng <em>"Bổn Vương"</em>, <em>"Thần đệ / Thần thúc"</em> (với Vua). Bề dưới gọi <em>"Vương Gia"</em>. Chính thất gọi là <em>"Vương Phi"</em> (tự xưng <em>"Bổn Phi"</em>).</p>
+                            <p><strong>Hoàng Tử / Công Chúa / Thế Tử / Quận Chúa:</strong> Tự xưng <em>"Bổn Hoàng Tử"</em>, <em>"Bổn Công Chúa"</em>, <em>"Bổn Thế Tử"</em>, <em>"Bổn Quận Chúa"</em>; với trưởng bối xưng <em>"Nhi thần / Tôn nhi / Chất nhi"</em>.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#F3E9D2] border border-[#B68B3A] rounded-lg p-5 sm:p-6">
+                        <h3 class="font-imperial font-bold text-lg sm:text-xl text-[#6E130F] mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-feather-pointed text-[#8E1E19]"></i>
+                            <span>III. Kho Từ Vựng Cổ Trang Bổ Trợ Hành Văn</span>
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs sm:text-sm">
+                            <div class="bg-[#FAF5E8] p-3.5 rounded border border-[#D8C49E]">
+                                <div class="font-bold text-[#8E1E19] mb-1">1. Tự Xưng & Gọi Đối Phương</div>
+                                <p class="text-[#3E2C23] leading-relaxed">Bổn cung, thần thiếp, tần thiếp, nô tỳ, nô tài, vi thần, mạt tướng, tiểu nữ, tại hạ, các hạ, tỷ tỷ, muội muội, điện hạ, chủ tử, quý nhân.</p>
+                            </div>
+                            <div class="bg-[#FAF5E8] p-3.5 rounded border border-[#D8C49E]">
+                                <div class="font-bold text-[#8E1E19] mb-1">2. Dung Nhan & Thần Thái</div>
+                                <p class="text-[#3E2C23] leading-relaxed">Dung nhan, khuynh thành, liễu yếu đào tơ, đôi mắt phượng, hàng mi cong vút, khóe môi khẽ nhếch, thần sắc điềm nhiên, ánh nhìn sắc lạnh, uy nghi đoan trang.</p>
+                            </div>
+                            <div class="bg-[#FAF5E8] p-3.5 rounded border border-[#D8C49E]">
+                                <div class="font-bold text-[#8E1E19] mb-1">3. Khí Cụ & Phòng Ốc</div>
+                                <p class="text-[#3E2C23] leading-relaxed">Chén ngọc lưu ly, lư hương trầm, bình phong thêu hạc, trâm cài bộ diêu, hoa điền, y phục gấm vóc, tẩm điện, noãn các, thư phòng, trường kỷ, án thư.</p>
+                            </div>
+                            <div class="bg-[#FAF5E8] p-3.5 rounded border border-[#D8C49E]">
+                                <div class="font-bold text-[#8E1E19] mb-1">4. Thời Khắc & Cảnh Vật</div>
+                                <p class="text-[#3E2C23] leading-relaxed">Canh ba, giờ Tý, buổi thiết triều, ráng chiều tà, ánh trăng bàng bạc, tuyết phủ ngói lưu ly, gió thu xào xạc, hương mai thoang thoảng, màn đêm tĩnh mịch.</p>
+                            </div>
+                            <div class="bg-[#FAF5E8] p-3.5 rounded border border-[#D8C49E] sm:col-span-2">
+                                <div class="font-bold text-[#8E1E19] mb-1">5. Nghi Lễ & Hành Trạng</div>
+                                <p class="text-[#3E2C23] leading-relaxed">Hành lễ thỉnh an, khuỵu gối phúc thân, quỳ lạy tạ ơn, ban tọa, ban trà, truyền khẩu dụ, hạ thánh chỉ, thị tẩm, cấm túc, giáng vị, sắc phong, ban thưởng.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================== -->
+            <!-- MỤC 7: THỂ LỆ TÍCH TIỀN & THĂNG PHẨM                           -->
+            <!-- =============================================================== -->
+            <section id="tab-rules" class="tab-panel hidden animate-unroll space-y-6">
+                <div class="palace-frame-crimson rounded-xl p-6 sm:p-9 corner-ornament">
+                    <div class="text-center max-w-3xl mx-auto mb-8">
+                        <span class="red-seal mb-2">Quốc Khố & Luật Lệ</span>
+                        <h2 class="font-imperial text-2xl sm:text-3xl font-extrabold text-[#8E1E19]">
+                            THỂ LỆ TÍCH TIỀN & THĂNG PHẨM
+                        </h2>
+                        <p class="text-xs sm:text-sm text-[#5A493E] mt-2">
+                            Quy định tích lũy ngân lượng quốc khố, bổng lộc diễn xuất và lộ trình tấn phong phẩm trật.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-[#FAF6EC] border border-[#C9A660] rounded-lg p-5">
+                            <h3 class="font-imperial font-bold text-lg text-[#8E1E19] border-b border-[#DEC9A1] pb-2 mb-3">
+                                <i class="fa-solid fa-coins mr-1.5"></i> Quy Đổi Ngân Lượng Quốc Khố
+                            </h3>
+                            <ul class="space-y-2 text-sm text-[#36261E]">
+                                <li class="p-2 bg-[#F2E7CE] rounded flex justify-between"><span>Báo danh nhập cung lần đầu:</span><strong>+20 đồng</strong></li>
+                                <li class="p-2 bg-[#F2E7CE] rounded flex justify-between"><span>1 Bạc:</span><strong>10 Đồng</strong></li>
+                                <li class="p-2 bg-[#F2E7CE] rounded flex justify-between"><span>1 Vàng:</span><strong>10 Bạc (100 Đồng)</strong></li>
+                                <li class="p-2 bg-[#F2E7CE] rounded flex justify-between"><span>1 Lượng:</span><strong>100 Vàng</strong></li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-[#FAF6EC] border border-[#C9A660] rounded-lg p-5">
+                            <h3 class="font-imperial font-bold text-lg text-[#8E1E19] border-b border-[#DEC9A1] pb-2 mb-3">
+                                <i class="fa-solid fa-pen-nib mr-1.5"></i> Bổng Lộc Diễn Xuất & Độc Thoại
+                            </h3>
+                            <ul class="space-y-2 text-sm text-[#36261E]">
+                                <li class="p-2 bg-[#F2E7CE] rounded flex justify-between"><span>Mở hồi diễn chung:</span><strong>+30 đồng</strong></li>
+                                <li class="p-2 bg-[#F2E7CE] rounded flex justify-between"><span>Tham gia đồng diễn:</span><strong>+20 đồng</strong></li>
+                                <li class="p-2 bg-[#F2E7CE] rounded flex justify-between"><span>Độc thoại từ 200 chữ trở lên:</span><strong>+20 đồng</strong></li>
+                                <li class="p-2 bg-[#F2E7CE] rounded flex justify-between"><span>Độc thoại từ 500 chữ trở lên:</span><strong>+35 đồng</strong></li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-[#FAF6EC] border border-[#C9A660] rounded-lg p-5 lg:col-span-2">
+                            <h3 class="font-imperial font-bold text-lg text-[#8E1E19] border-b border-[#DEC9A1] pb-2 mb-3">
+                                <i class="fa-solid fa-arrow-up-right-dots mr-1.5"></i> Lộ Trình Thăng Phẩm Hậu Cung
+                            </h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[#36261E]">
+                                <div class="p-3 bg-[#F3E9D2] rounded border border-[#D8C49E]">
+                                    <div class="font-bold text-[#6E130F]">Từ Thất Phẩm lên Tứ Phẩm (Tần):</div>
+                                    <p class="text-xs mt-1 leading-relaxed">Cần tích lũy đủ ngân lượng quy định, hoàn thành số lượt diễn tương tác, hoặc lập công/được Thánh Thượng sủng ái ban ân.</p>
+                                </div>
+                                <div class="p-3 bg-[#F3E9D2] rounded border border-[#D8C49E]">
+                                    <div class="font-bold text-[#6E130F]">Từ Tam Phẩm (Phi) lên Nhất Phẩm (Hoàng Quý Phi):</div>
+                                    <p class="text-xs mt-1 leading-relaxed">Cần có công trạng lớn với hoàng thất, sinh hạ hoàng tự (hoàng tử/công chúa) hoặc thể hiện bản lĩnh mưu lược nổi bật trong các kỳ đại biến.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer Cung Đình -->
+        <footer class="bg-[#4E0F0B] text-[#DFC384] border-t-2 border-[#B68B3A] py-5 px-4 text-center text-xs mt-12">
+            <p class="font-imperial tracking-widest uppercase text-sm text-[#FAF0D7]">Xuyến Quan Nhiêu Quốc — Tử Cấm Thành Sổ Bộ</p>
+            <p class="mt-1 text-[#C8AF7B]">Lưu trữ công khai toàn bộ hồ sơ quý nhân, phả hệ hoàng tộc và phủ đệ gia tộc.</p>
+            <div class="mt-3 flex flex-wrap items-center justify-center gap-2.5">
+                <button type="button" onclick="exportStandaloneHtmlFile()" class="btn-gold px-3.5 py-1.5 rounded text-xs font-bold cursor-pointer">
+                    <i class="fa-solid fa-file-export mr-1"></i> Xuất Tệp Website (.html)
+                </button>
+                <button type="button" onclick="copyFullSourceCode()" class="btn-gold px-3.5 py-1.5 rounded text-xs font-bold cursor-pointer">
+                    <i class="fa-solid fa-copy mr-1"></i> Sao Chép Mã Nguồn
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- CỬA SỔ LẬP / TU SỬA HỒ SƠ NHÂN VẬT (10 TRƯỜNG BẮT BUỘC)             -->
+    <!-- ===================================================================== -->
+    <div id="oc-form-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-2 sm:p-4 overflow-y-auto">
+        <div class="palace-frame-crimson max-w-3xl w-full rounded-xl p-5 sm:p-8 my-auto max-h-[92vh] overflow-y-auto animate-unroll">
+            <div class="flex items-center justify-between border-b-2 border-[#D4B982] pb-3 mb-5">
+                <div>
+                    <span class="red-seal mb-1">Kim Sách Hộ Tịch</span>
+                    <h3 id="oc-modal-title" class="font-imperial text-xl sm:text-2xl font-extrabold text-[#8E1E19]">
+                        LẬP HỒ SƠ NHÂN VẬT MỚI
+                    </h3>
+                </div>
+                <button type="button" onclick="closeCreateCharacterModal()" class="w-9 h-9 rounded-full bg-[#EFE5CE] border border-[#B68B3A] text-[#8E1E19] flex items-center justify-center hover:bg-[#8E1E19] hover:text-white cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="oc-character-form" onsubmit="handleSaveCharacter(event)" class="space-y-4 text-sm">
+                <input type="hidden" id="oc-edit-id" value="">
+
+                <!-- 1. Nơi Ngự / Điện Phụ / Phủ Viện -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <label class="block text-xs font-bold uppercase text-[#6E130F]">
+                                1. Nơi Ngự (Cung / Vương Phủ / Phủ Tự Lập) <span class="text-[#B82923]">*</span>
+                            </label>
+                            <button type="button" onclick="closeCreateCharacterModal(); openCreateManorModal();" class="text-[11px] font-bold text-[#8E1E19] hover:underline cursor-pointer">
+                                + Khai phủ mới
+                            </button>
+                        </div>
+                        <select id="oc-palace-select" onchange="updateSubHallOptions()" required class="w-full p-2.5 bg-[#FAF5E8] border border-[#B68B3A] rounded text-[#241914] focus:outline-none focus:border-[#8E1E19]">
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-[#6E130F] mb-1">
+                            Điện Phụ / Viện Sảnh Trực Thuộc
+                        </label>
+                        <select id="oc-subhall-select" class="w-full p-2.5 bg-[#FAF5E8] border border-[#B68B3A] rounded text-[#241914] focus:outline-none focus:border-[#8E1E19]">
+                            <option value="Chánh Điện">Chánh Điện</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 2. Nghi Vị -->
+                <div>
+                    <label class="block text-xs font-bold uppercase text-[#6E130F] mb-1">
+                        2. Nghi Vị / Thân Phận Phả Hệ Họ Tiêu <span class="text-[#B82923]">*</span>
+                    </label>
+                    <select id="oc-rank-select" required class="w-full p-2.5 bg-[#FAF5E8] border border-[#B68B3A] rounded text-[#241914] focus:outline-none focus:border-[#8E1E19]">
+                        <optgroup label="Bậc Tôn Quý & Đứng Đầu">
+                            <option value="Hoàng Thái Hậu">Hoàng Thái Hậu</option>
+                            <option value="Thái Phi">Thái Phi</option>
+                            <option value="Hoàng Đế">Hoàng Đế</option>
+                            <option value="Hoàng Hậu">Hoàng Hậu</option>
+                        </optgroup>
+                        <optgroup label="Phi Tần Hậu Cung">
+                            <option value="Hoàng Quý Phi (Nhất Phẩm)">Hoàng Quý Phi (Nhất Phẩm)</option>
+                            <option value="Quý Phi (Nhị Phẩm)">Quý Phi (Nhị Phẩm)</option>
+                            <option value="Phi (Tam Phẩm)">Phi (Tam Phẩm)</option>
+                            <option value="Quý Tần (Tứ Phẩm)">Quý Tần (Tứ Phẩm)</option>
+                            <option value="Tần (Ngũ Phẩm)">Tần (Ngũ Phẩm)</option>
+                            <option value="Quý Nhân (Lục Phẩm)">Quý Nhân (Lục Phẩm)</option>
+                            <option value="Thường Tại (Thất Phẩm)">Thường Tại (Thất Phẩm)</option>
+                            <option value="Đáp Ứng (Bát Phẩm)">Đáp Ứng (Bát Phẩm)</option>
+                            <option value="Tú Nữ (Vô Phẩm)" selected>Tú Nữ (Vô Phẩm)</option>
+                        </optgroup>
+                        <optgroup label="Hoàng Thất & Vương Phủ">
+                            <option value="Nhiếp Chính Vương Gia">Nhiếp Chính Vương Gia</option>
+                            <option value="Nhiếp Chính Vương Phi">Nhiếp Chính Vương Phi</option>
+                            <option value="Đại Thế Tử">Đại Thế Tử</option>
+                            <option value="Nhị Thế Tử">Nhị Thế Tử</option>
+                            <option value="Quận Chủ">Quận Chủ</option>
+                            <option value="Đại Vương Gia">Đại Vương Gia</option>
+                            <option value="Đại Vương Phi">Đại Vương Phi</option>
+                            <option value="Trắc Phi">Trắc Phi</option>
+                            <option value="Thứ Phi">Thứ Phi</option>
+                            <option value="Đại Quận Chúa">Đại Quận Chúa</option>
+                            <option value="Nhị Quận Chúa">Nhị Quận Chúa</option>
+                            <option value="Quận Mã">Quận Mã</option>
+                            <option value="Hoàng Tử">Hoàng Tử</option>
+                            <option value="Công Chúa">Công Chúa</option>
+                        </optgroup>
+                        <optgroup label="Phủ Đệ Gia Tộc & Chức Dịch">
+                            <option value="Gia Chủ / Lão Gia">Gia Chủ / Lão Gia</option>
+                            <option value="Phu Nhân / Đích Mẫu">Phu Nhân / Đích Mẫu</option>
+                            <option value="Di Nương / Thứ Thất">Di Nương / Thứ Thất</option>
+                            <option value="Đích Tử / Công Tử">Đích Tử / Công Tử</option>
+                            <option value="Đích Nữ / Tiểu Thư">Đích Nữ / Tiểu Thư</option>
+                            <option value="Quan Viên Triều Thần">Quan Viên Triều Thần</option>
+                            <option value="Thái Y">Thái Y</option>
+                            <option value="Thị Vệ">Thị Vệ</option>
+                            <option value="Ám Vệ">Ám Vệ</option>
+                            <option value="Thái Giám">Thái Giám</option>
+                            <option value="Cung Nữ">Cung Nữ</option>
+                            <option value="Nha Hoàn">Nha Hoàn</option>
+                            <option value="Nhũ Mẫu">Nhũ Mẫu</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <!-- 3. Ảnh Chân Dung (Avt) & 4. Bức Trướng Phủ Đệ (Ảnh Bìa) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#F3E9D2] p-3.5 rounded-lg border border-[#D4B982]">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-[#6E130F] mb-1">
+                            3. Ảnh Chân Dung (Ảnh Avt)
+                        </label>
+                        <div class="flex items-center gap-2.5 mb-1.5">
+                            <img id="preview-oc-avatar" src="https://placehold.co/120x120/8B1E1E/F7F2E7?text=Chan+Dung" alt="Xem trước chân dung" class="w-12 h-12 rounded object-cover border border-[#B68B3A] shrink-0">
+                            <input type="text" id="oc-avatar-url" oninput="updateFormImagePreview('oc-avatar-url', 'preview-oc-avatar', 'https://placehold.co/120x120/8B1E1E/F7F2E7?text=Chan+Dung')" placeholder="Dán liên kết họa ảnh chân dung..." class="w-full p-2 bg-[#FAF5E8] border border-[#B68B3A] rounded text-xs">
+                        </div>
+                        <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8E1E19] cursor-pointer hover:underline">
+                            <i class="fa-solid fa-image"></i>
+                            <span>Hoặc thỉnh ảnh từ thiết bị</span>
+                            <input type="file" accept="image/*" onchange="handleImageFile(this, 'oc-avatar-url', 'preview-oc-avatar')" class="hidden">
+                        </label>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-[#6E130F] mb-1">
+                            4. Bức Trướng Phủ Đệ (Ảnh Bìa)
+                        </label>
+                        <div class="flex items-center gap-2.5 mb-1.5">
+                            <img id="preview-oc-cover" src="https://placehold.co/160x100/5C110E/DFC384?text=Buc+Truong" alt="Xem trước ảnh bìa" class="w-16 h-12 rounded object-cover border border-[#B68B3A] shrink-0">
+                            <input type="text" id="oc-cover-url" oninput="updateFormImagePreview('oc-cover-url', 'preview-oc-cover', 'https://placehold.co/160x100/5C110E/DFC384?text=Buc+Truong')" placeholder="Dán liên kết họa ảnh bìa..." class="w-full p-2 bg-[#FAF5E8] border border-[#B68B3A] rounded text-xs">
+                        </div>
+                        <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8E1E19] cursor-pointer hover:underline">
+                            <i class="fa-solid fa-panorama"></i>
+                            <span>Hoặc thỉnh ảnh bìa từ thiết bị</span>
+                            <input type="file" accept="image/*" onchange="handleImageFile(this, 'oc-cover-url', 'preview-oc-cover')" class="hidden">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 5. Tên, 6. Hiệu/Hào, 7. Niên -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-[#6E130F] mb-1">
+                            5. Tên Nhân Vật <span class="text-[#B82923]">*</span>
+                        </label>
+                        <input type="text" id="oc-name" required placeholder="VD: Tiêu Cảnh Hành, Thẩm Thanh..." class="w-full p-2.5 bg-[#FAF5E8] border border-[#B68B3A] rounded text-sm">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-[#6E130F] mb-1">
+                            6. Hiệu / Hào
+                        </label>
+                        <input type="text" id="oc-title" placeholder="VD: Hoa Phi, Thanh Uyển..." class="w-full p-2.5 bg-[#FAF5E8] border border-[#B68B3A] rounded text-sm">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-[#6E130F] mb-1">
+                            7. Niên (Tuổi Tác) <span class="text-[#B82923]">*</span>
+                        </label>
+                        <input type="text" id="oc-age" required placeholder="VD: 18, 22..." class="w-full p-2.5 bg-[#FAF5E8] border border-[#B68B3A] rounded text-sm">
+                    </div>
+                </div>
+
+                <!-- 8. Xuất Thân & 9. Tâm Phúc / Thân Tín Hầu Cận -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-[#6E130F] mb-1">
+                            8. Xuất Thân (Gia Thế / Dòng Tộc) <span class="text-[#B82923]">*</span>
+                        </label>
+                        <input type="text" id="oc-origin" required placeholder="VD: Đích nữ Thái Phó phủ, Công chúa nước Mông..." class="w-full p-2.5 bg-[#FAF5E8] border border-[#B68B3A] rounded text-sm">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-[#6E130F] mb-1">
+                            9. Tâm Phúc / Thân Tín Hầu Cận
+                        </label>
+                        <input type="text" id="oc-confidant" placeholder="VD: Cung nữ Thúy Nhi, Thái giám Tiểu Phúc Tử..." class="w-full p-2.5 bg-[#FAF5E8] border border-[#B68B3A] rounded text-sm">
+                    </div>
+                </div>
+
+                <!-- 10. Mô Tả Nhân Vật (0/1000 chữ) -->
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <label class="block text-xs font-bold uppercase text-[#6E130F]">
+                            10. Mô Tả Nhân Vật (Tâm Cách, Tiểu Sử & Mối Quan Hệ) <span class="text-[#B82923]">*</span>
+                        </label>
+                        <span id="oc-desc-counter" class="text-xs font-bold text-[#8E1E19]">0 / 1000 chữ</span>
+                    </div>
+                    <textarea
+                        id="oc-description"
+                        rows="5"
+                        required
+                        oninput="updateWordCounter(this)"
+                        placeholder="Ghi chép tâm cách, tính tình, quá khứ gia tộc và mối quan hệ của nhân vật nơi chốn thâm cung (tối đa 1000 chữ)..."
+                        class="w-full p-3 bg-[#FAF5E8] border border-[#B68B3A] rounded text-sm leading-relaxed focus:outline-none focus:border-[#8E1E19]"
+                    ></textarea>
+                </div>
+
+                <div class="pt-3 border-t border-[#D4B982] flex justify-end gap-3">
+                    <button type="button" onclick="closeCreateCharacterModal()" class="btn-gold px-5 py-2.5 rounded-lg font-bold text-sm cursor-pointer">
+                        Đóng Chiếu
+                    </button>
+                    <button type="submit" id="oc-submit-btn" class="btn-imperial px-6 py-2.5 rounded-lg font-bold text-sm flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-stamp"></i>
+                        <span>Ghi Vào Sổ Bộ</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- CỬA SỔ KHAI PHỦ LẬP GIA (TỰ LẬP PHỦ ĐỆ MỚI)                          -->
+    <!-- ===================================================================== -->
+    <div id="manor-form-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-2 sm:p-4 overflow-y-auto">
+        <div class="palace-frame-crimson max-w-xl w-full rounded-xl p-5 sm:p-8 my-auto max-h-[92vh] overflow-y-auto animate-unroll">
+            <div class="flex items-center justify-between border-b-2 border-[#D4B982] pb-3 mb-5">
+                <div>
+                    <span class="red-seal mb-1">Bản Đồ Phủ Đệ Kinh Thành</span>
+                    <h3 id="manor-modal-title" class="font-imperial text-xl sm:text-2xl font-extrabold text-[#8E1E19]">
+                        KHAI PHỦ LẬP GIA — LẬP PHỦ ĐỆ MỚI
+                    </h3>
+                </div>
+                <button type="button" onclick="closeCreateManorModal()" class="w-9 h-9 rounded-full bg-[#EFE5CE] border border-[#B68B3A] text-[#8E1E19] flex items-center justify-center hover:bg-[#8E1E19] hover:text-white cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="manor-form" onsubmit="handleSaveManor(event)" class="space-y-4 text-sm">
+                <input type="hidden" id="manor-edit-id" value="">
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-[#6E130F] mb-1">
+                        1. Tên Phủ Đệ / Gia Tộc <span class="text-[#B82923]">*</span>
+                    </label>
+                    <input type="text" id="manor-name" required placeholder="VD: Thẩm Phủ, Cố Gia, Trấn Quốc Tướng Quân Phủ..." class="w-full p-2.5 bg-[#FAF5E8] border border-[#B68B3A] rounded text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-[#6E130F] mb-1">
+                        2. Họ Gia Tộc <span class="text-[#B82923]">*</span>
+                    </label>
+                    <input type="text" id="manor-clan" required placeholder="VD: Họ Thẩm, Họ Cố, Họ Mộ Dung..." class="w-full p-2.5 bg-[#FAF5E8] border border-[#B68B3A] rounded text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-[#6E130F] mb-1">
+                        3. Các Viện / Sảnh Phụ Trong Phủ (Phân tách bằng dấu phẩy) <span class="text-[#B82923]">*</span>
+                    </label>
+                    <input type="text" id="manor-subhalls" required value="Chính Sảnh, Hậu Viện, Đông Sương Phòng, Tây Sương Phòng, Thư Các" class="w-full p-2.5 bg-[#FAF5E8] border border-[#B68B3A] rounded text-sm">
+                    <p class="text-[11px] text-[#6B574B] mt-1">Khi lập nhân vật mới sẽ chọn được các viện/sảnh phụ này làm chỗ ngụ.</p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-[#6E130F] mb-1">
+                        4. Gia Phong & Bối Cảnh Phủ Đệ <span class="text-[#B82923]">*</span>
+                    </label>
+                    <textarea id="manor-lore" rows="4" required placeholder="Mô tả gia thế, truyền thống, vị thế của phủ đệ này tại triều đình Xuyến Quan Nhiêu Quốc..." class="w-full p-3 bg-[#FAF5E8] border border-[#B68B3A] rounded text-sm leading-relaxed"></textarea>
+                </div>
+
+                <div class="pt-3 border-t border-[#D4B982] flex justify-end gap-3">
+                    <button type="button" onclick="closeCreateManorModal()" class="btn-gold px-5 py-2.5 rounded-lg font-bold text-sm cursor-pointer">
+                        Bãi Bỏ
+                    </button>
+                    <button type="submit" id="manor-submit-btn" class="btn-imperial px-6 py-2.5 rounded-lg font-bold text-sm flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-gopuram"></i>
+                        <span>Ban Chiếu Lập Phủ</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- CỬA SỔ XEM CHI TIẾT KIM SÁCH NHÂN VẬT                                 -->
+    <!-- ===================================================================== -->
+    <div id="oc-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-2 sm:p-4 overflow-y-auto">
+        <div class="palace-frame-crimson max-w-2xl w-full rounded-xl overflow-hidden my-auto max-h-[92vh] overflow-y-auto animate-unroll">
+            <div class="h-44 sm:h-52 bg-[#5C110E] relative">
+                <img id="view-oc-cover" src="https://placehold.co/900x400/5C110E/DFC384?text=Tu+Cam+Thanh" alt="Bức Trướng Phủ Đệ" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+                <button type="button" onclick="closeCharacterDetailModal()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#FAF5E8]/90 border border-[#8E1E19] text-[#8E1E19] flex items-center justify-center hover:bg-[#8E1E19] hover:text-white cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="absolute bottom-3 left-4 sm:left-6 flex items-center gap-2">
+                    <span id="view-oc-rank" class="red-seal-solid">Nghi Vị</span>
+                    <span id="view-oc-status-tag" class="red-seal bg-[#FAF5E8]/95">Nơi Ngự</span>
+                </div>
+            </div>
+
+            <div class="p-5 sm:p-7">
+                <div class="flex flex-col sm:flex-row items-start sm:items-end gap-4 -mt-14 sm:-mt-16 mb-5 relative z-10">
+                    <img id="view-oc-avatar" src="https://placehold.co/300x300/8B1E1E/F7F2E7?text=Chan+Dung" alt="Chân Dung" class="w-24 h-24 sm:w-28 sm:h-28 rounded-xl object-cover border-4 border-[#DFC384] bg-[#FAF5E8] shadow-lg">
+                    <div class="bg-[#FAF6EC]/95 px-3.5 py-2 rounded-lg border border-[#D4B982] flex-1 w-full">
+                        <h3 id="view-oc-name" class="font-imperial text-xl sm:text-2xl font-extrabold text-[#8E1E19]">Tên Nhân Vật</h3>
+                        <p id="view-oc-palace" class="text-xs sm:text-sm font-semibold text-[#5A493E] mt-0.5">Nơi ngự</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#F3E9D2] border border-[#D4B982] rounded-lg p-4 text-xs sm:text-sm mb-4">
+                    <div><span class="text-[#7A6658]">Hiệu / Hào:</span> <strong id="view-oc-title" class="text-[#241914]">...</strong></div>
+                    <div><span class="text-[#7A6658]">Niên (Tuổi):</span> <strong id="view-oc-age" class="text-[#241914]">...</strong></div>
+                    <div class="sm:col-span-2"><span class="text-[#7A6658]">Xuất Thân:</span> <strong id="view-oc-origin" class="text-[#241914]">...</strong></div>
+                    <div class="sm:col-span-2"><span class="text-[#7A6658]">Tâm Phúc / Thân Tín Hầu Cận:</span> <strong id="view-oc-confidant" class="text-[#2F5243]">...</strong></div>
+                </div>
+
+                <div class="bg-[#FAF6EC] border border-[#D8C49E] rounded-lg p-4 text-sm text-[#2B1E18] leading-relaxed whitespace-pre-line">
+                    <div class="font-imperial font-bold text-[#8E1E19] mb-1.5 border-b border-[#E5D5B5] pb-1">
+                        <i class="fa-solid fa-scroll mr-1.5"></i>Mô Tả Nhân Vật
+                    </div>
+                    <p id="view-oc-description">...</p>
+                </div>
+
+                <div class="mt-5 pt-3 border-t border-[#D8C49E] flex flex-wrap items-center justify-between gap-3 text-xs">
+                    <span class="text-[#6B574B]">Khởi tạo bởi quý nhân: <strong id="view-oc-creator" class="text-[#8E1E19]">...</strong></span>
+
+                    <div id="view-oc-owner-actions" class="hidden items-center gap-2">
+                        <button type="button" id="view-oc-edit-btn" class="btn-gold px-3.5 py-1.5 rounded font-bold cursor-pointer">
+                            <i class="fa-solid fa-pen-to-square mr-1"></i> Tu Sửa Hồ Sơ
+                        </button>
+                        <button type="button" id="view-oc-delete-btn" class="btn-imperial px-3.5 py-1.5 rounded font-bold cursor-pointer">
+                            <i class="fa-solid fa-trash-can mr-1"></i> Xóa Khỏi Sổ
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MÃ NGUỒN ĐIỀU KHIỂN, LƯU TRỮ BỀN VỮNG & XUẤT WEBSITE (.HTML)       -->
+    <!-- ===================================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // 1. DANH SÁCH 16 CUNG NỘI ĐÌNH & 3 VƯƠNG PHỦ HOÀNG THẤT (KHÔNG NHÂN VẬT CÓ SẴN)
+        const BASE_PALACES_DATA = [
+            { id: "tu-ninh-cung", zone: "INNER", name: "Từ Ninh Cung", subHalls: ["Chánh Điện", "Đông Noãn Các", "Tây Noãn Các"], defaultPlot: "Cung điện tôn quý bậc nhất dành cho bậc trưởng bối Hoàng Thái Hậu ngự trị, uy nghiêm tĩnh mịch nơi hậu đình." },
+            { id: "ninh-tho-cung", zone: "INNER", name: "Ninh Thọ Cung", subHalls: ["Chánh Điện", "Dưỡng Tính Điện"], defaultPlot: "Cung điện an dưỡng thanh tịnh dành cho các bậc Thái Phi tiền triều." },
+            { id: "can-thanh-cung", zone: "INNER", name: "Càn Thanh Cung", subHalls: ["Chánh Điện", "Chiêu Nhân Điện", "Hoằng Đức Điện"], defaultPlot: "Tẩm cung và nơi xử lý triều chính của Hoàng Thượng tại Tử Cấm Thành." },
+            { id: "khon-ninh-cung", zone: "INNER", name: "Khôn Ninh Cung", subHalls: ["Chánh Điện", "Đông Noãn Các"], defaultPlot: "Chính cung tôn quý của Trung Cung Hoàng Hậu — chủ nhân lục cung." },
+            { id: "canh-nhan-cung", zone: "INNER", name: "Cảnh Nhân Cung", subHalls: ["Chánh Điện", "Đông Phối Điện", "Tây Phối Điện"], defaultPlot: "Cung điện nằm ở phía Đông nội đình, cảnh sắc thanh u, nơi ban cho các phi tần định thân." },
+            { id: "thua-can-cung", zone: "INNER", name: "Thừa Càn Cung", subHalls: ["Chánh Điện", "Trinh Thuận Trai", "Đông Phối Điện", "Tây Phối Điện"], defaultPlot: "Cung điện gần Càn Thanh Cung, vị trí đắc địa bậc nhất Đông Lục Cung." },
+            { id: "dien-hy-cung", zone: "INNER", name: "Diên Hy Cung", subHalls: ["Chánh Điện", "Đông Phối Điện", "Tây Phối Điện"], defaultPlot: "Nằm ở góc Đông Nam hậu cung, yên tĩnh tách biệt khỏi sự ồn ào." },
+            { id: "chung-tuy-cung", zone: "INNER", name: "Chung Túy Cung", subHalls: ["Chánh Điện", "Đông Phối Điện", "Tây Phối Điện"], defaultPlot: "Cung điện mang khí chất thanh nhã, nơi quy tụ các tú nữ và phi tần danh giá." },
+            { id: "canh-duong-cung", zone: "INNER", name: "Cảnh Dương Cung", subHalls: ["Chánh Điện", "Tĩnh Quan Trai", "Cổ Giám Trai"], defaultPlot: "Nổi tiếng với Tĩnh Quan Trai và Cổ Giám Trai tàng trữ nhiều điển tịch cổ." },
+            { id: "vinh-hoa-cung", zone: "INNER", name: "Vĩnh Hòa Cung", subHalls: ["Chánh Điện", "Đông Phối Điện", "Đông Thuận Trai"], defaultPlot: "Cung điện thuộc Đông Lục Cung, kiến trúc tinh xảo trang nhã." },
+            { id: "duc-khon-cung", zone: "INNER", name: "Dực Khôn Cung", subHalls: ["Chánh Điện", "Diên Hồng Điện", "Nguyên Hòa Điện", "Thể Hòa Điện"], defaultPlot: "Cung điện nguy nga bậc nhất Tây Lục Cung." },
+            { id: "truong-xuan-cung", zone: "INNER", name: "Trường Xuân Cung", subHalls: ["Chánh Điện", "Tuy Thọ Điện", "Thừa Hi Điện"], defaultPlot: "Cung điện rộng rãi thuộc Tây Lục Cung với nhiều điện phụ liền kề." },
+            { id: "tru-tu-cung", zone: "INNER", name: "Trữ Tú Cung", subHalls: ["Chánh Điện", "Dưỡng Hòa Điện", "Hoãn Phúc Điện", "Lệ Cảnh Hiên"], defaultPlot: "Nơi từng đón tiếp các tú nữ kiệt xuất nhập cung, hoa viên bốn mùa rực rỡ sắc hương." },
+            { id: "ham-phuc-cung", zone: "INNER", name: "Hàm Phúc Cung", subHalls: ["Chánh Điện", "Khanh Ninh Điện", "Khánh Hội Lâu", "Giao Thái Điện"], defaultPlot: "Có Khánh Hội Lâu cao vút nhìn bao quát một góc hoàng thành." },
+            { id: "khai-tuong-cung", zone: "INNER", name: "Khải Tường Cung - Thái Cực Điện", subHalls: ["Chánh Điện", "Thể Nguyên Điện", "Thể Hòa Điện"], defaultPlot: "Quần thể cung điện liên thông uy nghiêm thuộc Tây Lục Cung." },
+            { id: "vinh-tho-cung", zone: "INNER", name: "Vĩnh Thọ Cung", subHalls: ["Chánh Điện", "Vĩnh Thọ Đông Điện", "Vĩnh Thọ Tây Điện"], defaultPlot: "Nằm sát Dưỡng Tâm Điện và Càn Thanh Cung, vị trí thuận lợi bậc nhất hậu cung." },
+            { id: "nhiep-chinh-vuong-phu", zone: "OUTER", name: "Nhiếp Chính Vương Phủ", subHalls: ["Chánh Phủ", "Nội Viện Vương Phi", "Thư Phòng Quân Cơ", "Viện Thế Tử & Quận Chủ"], defaultPlot: "Phủ đệ quyền uy của Nhiếp Chính Vương Phủ tại kinh thành Xuyến Quan Nhiêu." },
+            { id: "dai-vuong-gia-phu", zone: "OUTER", name: "Đại Vương Gia Phủ", subHalls: ["Chánh Phủ", "Nội Viện Vương Phi", "Biệt Viện Trắc Phi"], defaultPlot: "Phủ đệ của Đại Vương Gia hoàng thất họ Tiêu." },
+            { id: "phu-hoang-muoi", zone: "OUTER", name: "Phủ Hoàng Muội / Quận Chúa", subHalls: ["Phủ Đại Quận Chúa", "Phủ Nhị Quận Chúa"], defaultPlot: "Phủ đệ dành cho các vị Quận Chúa, Công Chúa và Quận Mã hoàng thất." }
+        ];
+
+        // 2. TRẠNG THÁI & LƯU TRỮ SONG SONG (LOCALSTORAGE + FIRESTORE)
+        const STORAGE_KEYS = {
+            CHARS: "XQ_CHARS_V3",
+            MANORS: "XQ_MANORS_V3",
+            PLOTS: "XQ_PLOTS_V3",
+            SESSION: "XQ_SESSION_V3"
+        };
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let currentNobleAlias = "";
+        let currentNobleKey = "";
+        let appId = typeof __app_id !== 'undefined' ? __app_id : 'xuyen-quan-nhieu-quoc';
+        let cloudCharacters = [];
+        let customManors = [];
+        let palaceCustomPlots = {};
+        let selectedPalaceId = null;
+
+        const FALLBACK_AVATAR = "https://placehold.co/300x300/8B1E1E/F7F2E7?text=Chan+Dung";
+        const FALLBACK_COVER = "https://placehold.co/900x400/5C110E/DFC384?text=Tu+Cam+Thanh";
+
+        function loadLocalBackup() {
+            try {
+                const c = localStorage.getItem(STORAGE_KEYS.CHARS);
+                if (c) cloudCharacters = JSON.parse(c) || [];
+                const m = localStorage.getItem(STORAGE_KEYS.MANORS);
+                if (m) customManors = JSON.parse(m) || [];
+                const p = localStorage.getItem(STORAGE_KEYS.PLOTS);
+                if (p) palaceCustomPlots = JSON.parse(p) || {};
+            } catch (err) {
+                console.warn("Lỗi đọc bộ nhớ cục bộ:", err);
+            }
+        }
+
+        function saveLocalBackup() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.CHARS, JSON.stringify(cloudCharacters));
+                localStorage.setItem(STORAGE_KEYS.MANORS, JSON.stringify(customManors));
+                localStorage.setItem(STORAGE_KEYS.PLOTS, JSON.stringify(palaceCustomPlots));
+            } catch (err) {
+                console.warn("Lỗi ghi bộ nhớ cục bộ:", err);
+            }
+        }
+
+        // Hộp Thông Báo & Xác Nhận
+        window.showImperialToast = function(title, message, type = "success") {
+            const container = document.getElementById('imperial-toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            const borderClass = type === "error" ? "border-[#B82923]" : "border-[#C59B27]";
+            const iconHtml = type === "error"
+                ? `<i class="fa-solid fa-circle-exclamation text-[#B82923] text-lg"></i>`
+                : `<i class="fa-solid fa-stamp text-[#8E1E19] text-lg"></i>`;
+
+            toast.className = `pointer-events-auto bg-[#FAF6EE] border-2 ${borderClass} rounded-lg p-3.5 shadow-xl flex items-start gap-3 animate-unroll`;
+            toast.innerHTML = `
+                <div class="mt-0.5 shrink-0">${iconHtml}</div>
+                <div class="flex-1 min-w-0">
+                    <h4 class="font-imperial font-bold text-sm text-[#8E1E19]">${escapeHtml(title)}</h4>
+                    <p class="text-xs text-[#3E2C23] mt-0.5 leading-relaxed">${escapeHtml(message)}</p>
+                </div>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                toast.style.transition = "opacity 0.3s ease";
+                setTimeout(() => toast.remove(), 300);
+            }, 3800);
+        };
+
+        window.showImperialConfirm = function(title, message, onConfirmCallback) {
+            const modal = document.getElementById('confirm-modal');
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+
+            const okBtn = document.getElementById('confirm-ok-btn');
+            const cancelBtn = document.getElementById('confirm-cancel-btn');
+
+            const cleanup = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                okBtn.onclick = null;
+                cancelBtn.onclick = null;
+            };
+
+            cancelBtn.onclick = cleanup;
+            okBtn.onclick = () => {
+                cleanup();
+                if (typeof onConfirmCallback === 'function') onConfirmCallback();
+            };
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        // Chuyển Tab điều hướng
+        window.switchMainTab = function(targetTabId) {
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+            const targetPanel = document.getElementById(targetTabId);
+            if (targetPanel) {
+                targetPanel.classList.remove('hidden');
+            }
+
+            document.querySelectorAll('.nav-tablet').forEach(btn => {
+                if (btn.getAttribute('data-tab') === targetTabId) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            if (targetTabId === 'tab-palaces') renderPalaceGrid();
+            if (targetTabId === 'tab-roster') renderPublicRoster();
+            if (targetTabId === 'tab-my-chars') renderMyCharacters();
+        };
+
+        // Mã định danh bền vững theo Danh Xưng + Mã Khế Ước
+        function buildPersistentOwnerKey(alias, passcode) {
+            const raw = `${alias.trim().toLowerCase()}::${passcode.trim()}`;
+            let hash = 0;
+            for (let i = 0; i < raw.length; i++) {
+                const chr = raw.charCodeAt(i);
+                hash = ((hash << 5) - hash) + chr;
+                hash |= 0;
+            }
+            return "noble_" + Math.abs(hash).toString(36) + "_" + encodeURIComponent(alias.trim().toLowerCase()).replace(/%/g, "");
+        }
+
+        function getAllPalacesAndManors() {
+            const mappedManors = customManors.map(m => ({
+                id: m.id,
+                zone: "CUSTOM",
+                name: m.name,
+                clan: m.clan || "",
+                subHalls: Array.isArray(m.subHalls) && m.subHalls.length > 0 ? m.subHalls : ["Chính Sảnh", "Hậu Viện"],
+                defaultPlot: m.lore || "Phủ đệ gia tộc danh giá tại kinh thành Xuyến Quan Nhiêu Quốc.",
+                creatorKey: m.creatorKey || m.ownerKey || "",
+                creatorName: m.creatorName || "Quý Nhân Khai Phủ",
+                isCustomManor: true
+            }));
+            return [...BASE_PALACES_DATA, ...mappedManors];
+        }
+
+        // Kết nối cơ sở dữ liệu đám mây công khai
+        async function initFirebase() {
+            try {
+                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const app = initializeApp(firebaseConfig);
+                    auth = getAuth(app);
+                    db = getFirestore(app);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+
+                    onAuthStateChanged(auth, (user) => {
+                        if (user) {
+                            currentUser = user;
+                            subscribeToPublicData();
+                        }
+                    });
+                } else {
+                    currentUser = { uid: "local-noble-" + Math.random().toString(36).slice(2, 9) };
+                }
+            } catch (error) {
+                console.warn("Đang vận hành bằng bộ nhớ cục bộ bền vững:", error);
+                currentUser = { uid: "local-noble-" + Date.now() };
+            }
+        }
+
+        function subscribeToPublicData() {
+            if (!db || !currentUser) return;
+
+            const charsCol = collection(db, 'artifacts', appId, 'public', 'data', 'characters');
+            onSnapshot(charsCol, (snapshot) => {
+                const list = [];
+                snapshot.forEach((docSnap) => {
+                    list.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                if (list.length > 0 || cloudCharacters.length === 0) {
+                    cloudCharacters = list;
+                    saveLocalBackup();
+                }
+                renderAllViews();
+            }, (err) => console.warn("Đồng bộ nhân vật:", err));
+
+            const manorsCol = collection(db, 'artifacts', appId, 'public', 'data', 'custom_manors');
+            onSnapshot(manorsCol, (snapshot) => {
+                const mList = [];
+                snapshot.forEach((docSnap) => {
+                    mList.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                mList.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                if (mList.length > 0 || customManors.length === 0) {
+                    customManors = mList;
+                    saveLocalBackup();
+                }
+                populatePalaceSelectOptions();
+                populateRosterPalaceFilter();
+                renderAllViews();
+            }, (err) => console.warn("Đồng bộ phủ đệ:", err));
+
+            const plotsCol = collection(db, 'artifacts', appId, 'public', 'data', 'palace_plots');
+            onSnapshot(plotsCol, (snapshot) => {
+                const plotsMap = { ...palaceCustomPlots };
+                snapshot.forEach((docSnap) => {
+                    plotsMap[docSnap.id] = docSnap.data().plotText || "";
+                });
+                palaceCustomPlots = plotsMap;
+                saveLocalBackup();
+                if (selectedPalaceId) openPalaceDetail(selectedPalaceId);
+            }, (err) => console.warn("Đồng bộ thế cục:", err));
+        }
+
+        function autoRestorePreviousNobleSession() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEYS.SESSION);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (parsed && parsed.alias && parsed.ownerKey) {
+                        document.getElementById('noble-alias-input').value = parsed.alias;
+                        document.getElementById('noble-passcode-input').value = parsed.passcode || "";
+                        completeEnterPalace(parsed.alias, parsed.passcode || "", parsed.ownerKey, true);
+                    }
+                }
+            } catch (e) {}
+        }
+
+        function getAllCharacters() {
+            return cloudCharacters;
+        }
+
+        function isOwnedByCurrentNoble(item) {
+            if (!item) return false;
+            if (currentNobleKey && item.ownerKey && item.ownerKey === currentNobleKey) return true;
+            if (currentUser && item.creatorId && item.creatorId === currentUser.uid) return true;
+            return false;
+        }
+
+        // =====================================================================
+        // XỬ LÝ KHAI DANH NHẬP CUNG
+        // =====================================================================
+        async function enterPalace(useQuickSeal = false) {
+            const inputEl = document.getElementById('noble-alias-input');
+            const passEl = document.getElementById('noble-passcode-input');
+            let alias = inputEl.value.trim();
+            let passcode = passEl.value.trim();
+
+            if (useQuickSeal) {
+                if (!alias) {
+                    alias = "Quý Nhân #" + Math.floor(100 + Math.random() * 900);
+                }
+                const ownerKey = buildPersistentOwnerKey(alias, passcode || "quick-seal");
+                await completeEnterPalace(alias, passcode || "quick-seal", ownerKey, false);
+                return;
+            }
+
+            if (!alias) {
+                showImperialToast("Chưa Khai Danh Xưng", "Xin quý nhân hãy đề danh xưng trước khi bước qua cổng Ngọ Môn.", "error");
+                inputEl.focus();
+                return;
+            }
+
+            if (!passcode) {
+                showImperialToast("Chưa Nhập Mã Khế Ước", "Xin nhập Mã Khế Ước Cá Nhân để bảo vệ và nhận diện hồ sơ khi hồi cung.", "error");
+                passEl.focus();
+                return;
+            }
+
+            const ownerKey = buildPersistentOwnerKey(alias, passcode);
+            await completeEnterPalace(alias, passcode, ownerKey, false);
+        }
+
+        async function completeEnterPalace(alias, passcode, ownerKey, isSilentRestore = false) {
+            currentNobleAlias = alias;
+            currentNobleKey = ownerKey;
+
+            try {
+                localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify({ alias, passcode, ownerKey }));
+            } catch (e) {}
+
+            if (db && currentUser && !currentUser.uid.startsWith("local-")) {
+                try {
+                    const nobleSealRef = doc(db, 'artifacts', appId, 'public', 'data', 'noble_seals', ownerKey);
+                    await setDoc(nobleSealRef, {
+                        nobleAlias: alias,
+                        ownerKey: ownerKey,
+                        lastUid: currentUser.uid,
+                        lastEnteredAt: Date.now()
+                    }, { merge: true });
+                } catch (e) {}
+            }
+
+            document.getElementById('header-noble-name').textContent = currentNobleAlias;
+            document.getElementById('my-chars-owner-label').textContent = currentNobleAlias;
+
+            document.getElementById('palace-gate-screen').classList.add('hidden');
+            document.getElementById('inner-palace-app').classList.remove('hidden');
+
+            renderAllViews();
+            if (!isSilentRestore) {
+                showImperialToast("Khai Môn Nghênh Đón", `Cung nghênh quý nhân ${currentNobleAlias} nhập cung! Hồ sơ và phủ đệ của quý nhân đã được khôi phục.`);
+            }
+        }
+
+        window.leavePalaceGate = function() {
+            try {
+                localStorage.removeItem(STORAGE_KEYS.SESSION);
+            } catch (e) {}
+            document.getElementById('inner-palace-app').classList.add('hidden');
+            document.getElementById('palace-gate-screen').classList.remove('hidden');
+        };
+
+        // =====================================================================
+        // XUẤT WEBSITE (.HTML) & SAO CHÉP MÃ NGUỒN
+        // =====================================================================
+        function getExportableHtmlContent() {
+            const clone = document.documentElement.cloneNode(true);
+            // Đóng mọi modal đang mở trong bản xuất
+            ['oc-form-modal', 'manor-form-modal', 'oc-detail-modal', 'confirm-modal'].forEach(id => {
+                const el = clone.querySelector('#' + id);
+                if (el) {
+                    el.classList.add('hidden');
+                    el.classList.remove('flex');
+                }
+            });
+            return "<!DOCTYPE html>\n" + clone.outerHTML;
+        }
+
+        window.exportStandaloneHtmlFile = function() {
+            try {
+                const htmlContent = getExportableHtmlContent();
+                const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = "xuyen-quan-nhieu-quoc-so-bo.html";
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showImperialToast("Xuất Tệp Thành Công", "Đã xuất tệp xuyen-quan-nhieu-quoc-so-bo.html hoàn chỉnh về thiết bị.");
+            } catch (err) {
+                showImperialToast("Lỗi Xuất Tệp", "Không thể tạo tệp xuất lúc này, xin thử sao chép mã nguồn.", "error");
+            }
+        };
+
+        window.copyFullSourceCode = function() {
+            try {
+                const htmlContent = getExportableHtmlContent();
+                const tempTextarea = document.createElement('textarea');
+                tempTextarea.value = htmlContent;
+                tempTextarea.style.position = "fixed";
+                tempTextarea.style.opacity = "0";
+                document.body.appendChild(tempTextarea);
+                tempTextarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempTextarea);
+                showImperialToast("Đã Sao Chép Mã Nguồn", "Toàn bộ mã nguồn HTML hoàn chỉnh đã được sao chép vào bộ nhớ tạm.");
+            } catch (err) {
+                showImperialToast("Lỗi Sao Chép", "Không thể sao chép mã nguồn lúc này.", "error");
+            }
+        };
+
+        // =====================================================================
+        // SƠ ĐỒ CUNG ĐIỆN, VƯƠNG PHỦ & PHỦ ĐỆ TỰ LẬP
+        // =====================================================================
+        window.renderPalaceGrid = function() {
+            const searchKeyword = (document.getElementById('palace-search-input')?.value || "").toLowerCase().trim();
+            const zoneFilter = document.getElementById('palace-zone-filter')?.value || "ALL";
+            const allChars = getAllCharacters();
+            const allPlaces = getAllPalacesAndManors();
+
+            const innerGrid = document.getElementById('inner-palaces-grid');
+            const outerGrid = document.getElementById('outer-palaces-grid');
+            const customGrid = document.getElementById('custom-palaces-grid');
+            const innerWrapper = document.getElementById('zone-inner-wrapper');
+            const outerWrapper = document.getElementById('zone-outer-wrapper');
+            const customWrapper = document.getElementById('zone-custom-wrapper');
+
+            if (!innerGrid || !outerGrid || !customGrid) return;
+
+            innerGrid.innerHTML = "";
+            outerGrid.innerHTML = "";
+            customGrid.innerHTML = "";
+
+            innerWrapper.style.display = (zoneFilter === "ALL" || zoneFilter === "INNER") ? "block" : "none";
+            outerWrapper.style.display = (zoneFilter === "ALL" || zoneFilter === "OUTER") ? "block" : "none";
+            customWrapper.style.display = (zoneFilter === "ALL" || zoneFilter === "CUSTOM") ? "block" : "none";
+
+            let customCount = 0;
+
+            allPlaces.forEach((palace, idx) => {
+                const charsInPalace = allChars.filter(c => c.palaceId === palace.id);
+                const matchesSearch = !searchKeyword ||
+                    palace.name.toLowerCase().includes(searchKeyword) ||
+                    (palace.clan && palace.clan.toLowerCase().includes(searchKeyword)) ||
+                    palace.subHalls.some(s => s.toLowerCase().includes(searchKeyword)) ||
+                    charsInPalace.some(c => c.name.toLowerCase().includes(searchKeyword) || (c.title && c.title.toLowerCase().includes(searchKeyword)));
+
+                if (!matchesSearch) return;
+
+                let sealHtml = `<span class="red-seal">Mở Tuyển</span>`;
+                if (palace.isCustomManor) {
+                    sealHtml = charsInPalace.length > 0
+                        ? `<span class="red-seal-solid">Tự Lập (${charsInPalace.length})</span>`
+                        : `<span class="red-seal-solid">Phủ Tự Lập</span>`;
+                } else if (charsInPalace.length > 0) {
+                    sealHtml = `<span class="red-seal">Đã Có (${charsInPalace.length})</span>`;
+                }
+
+                const occupantNames = charsInPalace.slice(0, 2).map(c => c.title ? `${c.title} (${c.name})` : c.name).join(", ");
+                const extraCount = charsInPalace.length > 2 ? ` +${charsInPalace.length - 2} vị khác` : "";
+
+                let zoneLabel = `Cung Thứ ${idx + 1}`;
+                if (palace.zone === "OUTER") zoneLabel = "Vương Phủ Hoàng Thất";
+                if (palace.zone === "CUSTOM") zoneLabel = palace.clan ? `Gia Tộc: ${palace.clan}` : "Phủ Đệ Tự Lập";
+
+                const card = document.createElement('div');
+                card.className = "palace-frame rounded-lg p-4 cursor-pointer hover:border-[#8E1E19] hover:-translate-y-0.5 transition-all flex flex-col justify-between";
+                card.onclick = () => openPalaceDetail(palace.id);
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <span class="text-[11px] font-bold text-[#8E1E19]/75 uppercase tracking-wider truncate">
+                                ${escapeHtml(zoneLabel)}
+                            </span>
+                            ${sealHtml}
+                        </div>
+                        <h4 class="font-imperial text-lg font-bold text-[#6E130F] leading-snug">
+                            ${escapeHtml(palace.name)}
+                        </h4>
+                        <p class="text-[11px] text-[#6B574B] mt-1 line-clamp-1">
+                            <i class="fa-solid fa-archway text-[#B68B3A] mr-1"></i>${escapeHtml(palace.subHalls.join(" • "))}
+                        </p>
+                    </div>
+
+                    <div class="mt-3 pt-2.5 border-t border-[#E0CFAF] text-xs">
+                        ${charsInPalace.length > 0
+                            ? `<div class="text-[#2B1E18] font-medium truncate"><i class="fa-solid fa-user-tie text-[#8E1E19] mr-1"></i>${escapeHtml(occupantNames + extraCount)}</div>`
+                            : `<div class="text-[#7A6658] italic">Chưa có nhân vật định thân</div>`
+                        }
+                    </div>
+                `;
+
+                if (palace.zone === "INNER") {
+                    innerGrid.appendChild(card);
+                } else if (palace.zone === "OUTER") {
+                    outerGrid.appendChild(card);
+                } else {
+                    customCount++;
+                    customGrid.appendChild(card);
+                }
+            });
+
+            if (customCount === 0) {
+                customGrid.innerHTML = `
+                    <div class="col-span-full bg-[#FAF6EC] border border-dashed border-[#C5A25D] rounded-lg p-6 text-center text-sm text-[#6B574B]">
+                        <i class="fa-solid fa-gopuram text-2xl text-[#8E1E19] mb-2 block"></i>
+                        Hiện chưa có phủ đệ gia tộc tự lập nào. Quý nhân có thể bấm nút <strong>"Khai Phủ Mới"</strong> để lập phủ đệ riêng cho gia tộc mình.
+                    </div>
+                `;
+            }
+        };
+
+        window.openPalaceDetail = function(palaceId) {
+            selectedPalaceId = palaceId;
+            const palace = getAllPalacesAndManors().find(p => p.id === palaceId);
+            if (!palace) return;
+
+            const detailBox = document.getElementById('selected-palace-detail');
+            detailBox.classList.remove('hidden');
+
+            let zoneText = 'Hậu Cung Tử Cấm Thành';
+            if (palace.zone === 'OUTER') zoneText = 'Hoàng Thất & Vương Phủ';
+            if (palace.zone === 'CUSTOM') zoneText = `Phủ Đệ Gia Tộc Tự Lập${palace.clan ? ` (${palace.clan})` : ''}`;
+
+            document.getElementById('detail-palace-zone').textContent = zoneText;
+            document.getElementById('detail-palace-name').textContent = palace.name;
+            document.getElementById('detail-palace-subhalls').innerHTML =
+                `<i class="fa-solid fa-gopuram text-[#8E1E19] mr-1.5"></i>Các khu vực trực thuộc: <strong>${escapeHtml(palace.subHalls.join(" — "))}</strong>` +
+                (palace.isCustomManor ? ` <span class="ml-2 text-xs text-[#6B574B]">(Khai lập bởi: <strong>${escapeHtml(palace.creatorName)}</strong>)</span>` : '');
+
+            document.getElementById('detail-palace-status-badge').innerHTML = palace.isCustomManor
+                ? `<span class="red-seal-solid">Phủ Tự Lập Công Khai</span>`
+                : `<span class="red-seal">Đang Mở Định Thân</span>`;
+
+            const currentPlot = palaceCustomPlots[palace.id] || palace.defaultPlot;
+            document.getElementById('detail-palace-plot-text').textContent = currentPlot;
+            document.getElementById('palace-plot-textarea').value = currentPlot;
+            document.getElementById('edit-palace-plot-box').classList.add('hidden');
+
+            document.getElementById('detail-create-oc-btn').onclick = () => openCreateCharacterModal(palace.id);
+
+            const charsInPalace = getAllCharacters().filter(c => c.palaceId === palace.id);
+            document.getElementById('detail-palace-oc-count').textContent = `${charsInPalace.length} Vị`;
+
+            const listContainer = document.getElementById('detail-palace-oc-list');
+            listContainer.innerHTML = "";
+
+            if (charsInPalace.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="col-span-full bg-[#FAF6EC] border border-dashed border-[#C5A25D] rounded-lg p-6 text-center text-sm text-[#6B574B]">
+                        <i class="fa-solid fa-scroll text-2xl text-[#B68B3A] mb-2 block"></i>
+                        Hiện chưa có nhân vật nào định thân tại <strong>${escapeHtml(palace.name)}</strong>. Quý nhân có thể bấm <em>"Lập Hồ Sơ Tại Đây"</em> để khai danh.
+                    </div>
+                `;
+            } else {
+                charsInPalace.forEach(char => {
+                    listContainer.appendChild(createCharacterCardElement(char));
+                });
+            }
+
+            detailBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        };
+
+        window.closePalaceDetail = function() {
+            selectedPalaceId = null;
+            document.getElementById('selected-palace-detail').classList.add('hidden');
+        };
+
+        window.toggleEditPalaceLore = function() {
+            document.getElementById('edit-palace-plot-box').classList.toggle('hidden');
+        };
+
+        window.savePalaceCustomPlot = async function() {
+            if (!selectedPalaceId) return;
+            const newText = document.getElementById('palace-plot-textarea').value.trim();
+            if (!newText) {
+                showImperialToast("Chưa Có Nội Dung", "Xin nhập ghi chú thế cục trước khi lưu.", "error");
+                return;
+            }
+
+            palaceCustomPlots[selectedPalaceId] = newText;
+            saveLocalBackup();
+            document.getElementById('detail-palace-plot-text').textContent = newText;
+            document.getElementById('edit-palace-plot-box').classList.add('hidden');
+
+            if (db && currentUser && !currentUser.uid.startsWith("local-")) {
+                try {
+                    const plotDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'palace_plots', selectedPalaceId);
+                    await setDoc(plotDocRef, {
+                        plotText: newText,
+                        updatedBy: currentNobleAlias,
+                        updatedAt: Date.now()
+                    }, { merge: true });
+                } catch (err) {}
+            }
+            showImperialToast("Đã Ghi Thế Cục", "Thế cục & mối quan hệ đã được lưu công khai.");
+        };
+
+        // =====================================================================
+        // THẺ NHÂN VẬT, SỔ BỘ CÔNG KHAI & HỒ SƠ CỦA BỔN NHÂN
+        // =====================================================================
+        function createCharacterCardElement(char) {
+            const isOwner = isOwnedByCurrentNoble(char);
+            const palace = getAllPalacesAndManors().find(p => p.id === char.palaceId);
+            const card = document.createElement('div');
+            card.className = "bg-[#FAF6EC] border border-[#C6A461] rounded-lg overflow-hidden shadow-sm hover:shadow-md hover:border-[#8E1E19] transition-all flex flex-col justify-between";
+
+            card.innerHTML = `
+                <div>
+                    <div class="h-24 bg-[#63110D] relative overflow-hidden">
+                        <img src="${escapeHtml(char.coverUrl || FALLBACK_COVER)}" onerror="this.src='${FALLBACK_COVER}'" alt="Bức Trướng Phủ Đệ" class="w-full h-full object-cover opacity-85">
+                        <div class="absolute top-2 right-2 flex items-center gap-1">
+                            ${isOwner ? `<span class="red-seal-solid text-[10px]">Của Bổn Nhân</span>` : ''}
+                            <span class="red-seal bg-[#FAF5E8]/95">${escapeHtml(palace ? palace.name : 'Nơi Ngự')}</span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 pt-0 relative">
+                        <div class="flex items-end gap-3 -mt-8 mb-2.5">
+                            <img src="${escapeHtml(char.avatarUrl || FALLBACK_AVATAR)}" onerror="this.src='${FALLBACK_AVATAR}'" alt="Ảnh Chân Dung" class="w-16 h-16 rounded-lg object-cover border-2 border-[#B68B3A] bg-[#FAF5E8] shadow">
+                            <div class="pb-0.5 min-w-0">
+                                <span class="text-[11px] font-bold text-[#8E1E19] block truncate">${escapeHtml(char.rank)}</span>
+                                <h5 class="font-imperial text-base font-bold text-[#241914] truncate">${escapeHtml(char.name)}</h5>
+                            </div>
+                        </div>
+
+                        <div class="space-y-1 text-xs text-[#4A382E]">
+                            ${char.title ? `<div><span class="text-[#7A6658]">Hiệu/Hào:</span> <strong>${escapeHtml(char.title)}</strong></div>` : ''}
+                            <div><span class="text-[#7A6658]">Niên:</span> <strong>${escapeHtml(char.age)}</strong> • <span class="text-[#7A6658]">Khu vực:</span> ${escapeHtml(char.subHall || 'Chánh Điện')}</div>
+                            <div class="truncate"><span class="text-[#7A6658]">Xuất thân:</span> ${escapeHtml(char.origin)}</div>
+                            ${char.confidant ? `<div class="truncate text-[#2F5243]"><span class="text-[#7A6658]">Tâm phúc:</span> ${escapeHtml(char.confidant)}</div>` : ''}
+                        </div>
+
+                        <p class="text-xs text-[#3E2C23] mt-2.5 line-clamp-2 italic border-t border-[#E6D7B9] pt-2">
+                            "${escapeHtml(char.description)}"
+                        </p>
+                    </div>
+                </div>
+
+                <div class="px-4 py-2.5 bg-[#F2E7CE] border-t border-[#DEC9A1] flex items-center justify-between gap-2">
+                    <button type="button" onclick="openCharacterDetailModal('${char.id}')" class="text-xs font-bold text-[#8E1E19] hover:underline flex items-center gap-1 cursor-pointer">
+                        <i class="fa-solid fa-scroll"></i>
+                        <span>Xem Kim Sách</span>
+                    </button>
+
+                    ${isOwner ? `
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="openEditCharacterModal('${char.id}')" class="text-xs font-semibold text-[#4A2E23] hover:text-[#8E1E19] cursor-pointer" title="Tu sửa hồ sơ">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                            </button>
+                            <button type="button" onclick="confirmDeleteCharacter('${char.id}', '${escapeHtml(char.name)}')" class="text-xs font-semibold text-[#9A1B15] hover:opacity-75 cursor-pointer" title="Xóa khỏi sổ bộ">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                    ` : `<span class="text-[10px] text-[#7A6658] truncate max-w-[120px]">Lập bởi: ${escapeHtml(char.creatorName || 'Quý Nhân')}</span>`}
+                </div>
+            `;
+            return card;
+        }
+
+        function populateRosterPalaceFilter() {
+            const select = document.getElementById('roster-palace-filter');
+            if (!select) return;
+            const currentVal = select.value;
+            select.innerHTML = `<option value="ALL">Tất Cả Chỗ Ngụ</option>`;
+            getAllPalacesAndManors().forEach(p => {
+                const opt = document.createElement('option');
+                opt.value = p.id;
+                opt.textContent = p.name;
+                select.appendChild(opt);
+            });
+            if (currentVal) select.value = currentVal;
+        }
+
+        window.renderPublicRoster = function() {
+            const container = document.getElementById('public-roster-grid');
+            if (!container) return;
+            const keyword = (document.getElementById('roster-search-input')?.value || "").toLowerCase().trim();
+            const palaceFilter = document.getElementById('roster-palace-filter')?.value || "ALL";
+
+            const filtered = cloudCharacters.filter(c => {
+                const matchPalace = palaceFilter === "ALL" || c.palaceId === palaceFilter;
+                const matchWord = !keyword ||
+                    (c.name && c.name.toLowerCase().includes(keyword)) ||
+                    (c.title && c.title.toLowerCase().includes(keyword)) ||
+                    (c.rank && c.rank.toLowerCase().includes(keyword)) ||
+                    (c.origin && c.origin.toLowerCase().includes(keyword));
+                return matchPalace && matchWord;
+            });
+
+            container.innerHTML = "";
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full bg-[#FAF6EC] border border-dashed border-[#B68B3A] rounded-xl p-8 text-center">
+                        <i class="fa-solid fa-book-open text-3xl text-[#8E1E19] mb-3 block"></i>
+                        <h4 class="font-imperial text-lg font-bold text-[#6E130F]">Sổ Bộ Chưa Có Hồ Sơ Phù Hợp</h4>
+                        <p class="text-xs sm:text-sm text-[#5A493E] max-w-md mx-auto mt-1 mb-4">
+                            Hiện chưa có hồ sơ nhân vật nào. Quý nhân có thể bấm nút bên dưới để lập hồ sơ nhân vật mới.
+                        </p>
+                        <button type="button" onclick="openCreateCharacterModal()" class="btn-imperial px-5 py-2.5 rounded-lg text-sm font-bold cursor-pointer">
+                            <i class="fa-solid fa-feather-pointed mr-1.5"></i> Lập Hồ Sơ Nhân Vật Mới
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(char => {
+                container.appendChild(createCharacterCardElement(char));
+            });
+        };
+
+        function renderMyCharacters() {
+            const container = document.getElementById('my-characters-grid');
+            const badge = document.getElementById('my-chars-count-badge');
+            const myManorsSection = document.getElementById('my-manors-section');
+            const myManorsGrid = document.getElementById('my-manors-grid');
+
+            if (!container) return;
+
+            const myChars = cloudCharacters.filter(c => isOwnedByCurrentNoble(c));
+            const myManors = customManors.filter(m => isOwnedByCurrentNoble(m));
+
+            if (badge) badge.textContent = myChars.length;
+
+            if (myManors.length > 0) {
+                myManorsSection.classList.remove('hidden');
+                myManorsGrid.innerHTML = "";
+                myManors.forEach(manor => {
+                    const card = document.createElement('div');
+                    card.className = "bg-[#FAF6EC] border border-[#C6A461] rounded-lg p-4 flex flex-col justify-between gap-3";
+                    card.innerHTML = `
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="red-seal-solid text-[10px]">Phủ Của Bổn Nhân</span>
+                                <span class="text-xs font-bold text-[#8E1E19]">${escapeHtml(manor.clan || '')}</span>
+                            </div>
+                            <h4 class="font-imperial text-lg font-bold text-[#6E130F]">${escapeHtml(manor.name)}</h4>
+                            <p class="text-xs text-[#6B574B] mt-1">${escapeHtml((manor.subHalls || []).join(" • "))}</p>
+                            <p class="text-xs text-[#3E2C23] mt-2 line-clamp-2 italic">"${escapeHtml(manor.lore || '')}"</p>
+                        </div>
+                        <div class="pt-2 border-t border-[#E2D3B5] flex items-center justify-between text-xs">
+                            <button type="button" onclick="switchMainTab('tab-palaces'); openPalaceDetail('${manor.id}')" class="font-bold text-[#8E1E19] hover:underline cursor-pointer">
+                                <i class="fa-solid fa-eye mr-1"></i>Xem Phủ Đệ
+                            </button>
+                            <button type="button" onclick="confirmDeleteManor('${manor.id}', '${escapeHtml(manor.name)}')" class="text-[#9A1B15] font-semibold hover:opacity-75 cursor-pointer">
+                                <i class="fa-solid fa-trash-can mr-1"></i>Thu Hồi
+                            </button>
+                        </div>
+                    `;
+                    myManorsGrid.appendChild(card);
+                });
+            } else {
+                myManorsSection.classList.add('hidden');
+            }
+
+            container.innerHTML = "";
+            if (myChars.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full bg-[#FAF6EC] border border-dashed border-[#B68B3A] rounded-xl p-8 text-center">
+                        <i class="fa-solid fa-feather-pointed text-3xl text-[#8E1E19] mb-3 block"></i>
+                        <h4 class="font-imperial text-lg font-bold text-[#6E130F]">Bổn Nhân Chưa Lập Hồ Sơ Nhân Vật Nào</h4>
+                        <p class="text-xs sm:text-sm text-[#5A493E] max-w-md mx-auto mt-1 mb-4">
+                            Quý nhân hãy bấm "Lập Hồ Sơ Nhân Vật" để chọn chỗ ngụ tại cung điện, vương phủ hoặc phủ đệ gia tộc. Hồ sơ sẽ lưu bền vững và tự hiện diện lại khi đăng nhập.
+                        </p>
+                        <button type="button" onclick="openCreateCharacterModal()" class="btn-imperial px-5 py-2.5 rounded-lg text-sm font-bold cursor-pointer">
+                            <i class="fa-solid fa-scroll mr-1.5"></i> Khai Danh Lập Hồ Sơ
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            myChars.forEach(char => {
+                const palace = getAllPalacesAndManors().find(p => p.id === char.palaceId);
+                const wrapper = document.createElement('div');
+                wrapper.className = "space-y-1.5";
+                wrapper.innerHTML = `
+                    <div class="text-xs font-bold text-[#8E1E19] flex items-center justify-between px-1">
+                        <span><i class="fa-solid fa-landmark mr-1"></i>Nơi ngự: ${escapeHtml(palace ? palace.name : 'Tử Cấm Thành')}</span>
+                        <span class="text-[#6B574B] font-normal">${escapeHtml(char.subHall || 'Chánh Điện')}</span>
+                    </div>
+                `;
+                wrapper.appendChild(createCharacterCardElement(char));
+                container.appendChild(wrapper);
+            });
+        }
+
+        function renderAllViews() {
+            const totalCount = getAllCharacters().length;
+            const totalEl = document.getElementById('history-total-oc');
+            if (totalEl) totalEl.textContent = `${totalCount} Vị`;
+
+            const manorCountEl = document.getElementById('history-total-manors');
+            if (manorCountEl) manorCountEl.textContent = `${customManors.length} Phủ`;
+
+            renderPalaceGrid();
+            renderPublicRoster();
+            renderMyCharacters();
+            if (selectedPalaceId) {
+                openPalaceDetail(selectedPalaceId);
+            }
+        }
+
+        // =====================================================================
+        // KHAI PHỦ LẬP GIA (TỰ LẬP PHỦ ĐỆ MỚI)
+        // =====================================================================
+        window.openCreateManorModal = function() {
+            document.getElementById('manor-form').reset();
+            document.getElementById('manor-edit-id').value = "";
+            document.getElementById('manor-subhalls').value = "Chính Sảnh, Hậu Viện, Đông Sương Phòng, Tây Sương Phòng, Thư Các";
+            const modal = document.getElementById('manor-form-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeCreateManorModal = function() {
+            const modal = document.getElementById('manor-form-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.handleSaveManor = async function(event) {
+            event.preventDefault();
+            const name = document.getElementById('manor-name').value.trim();
+            const clan = document.getElementById('manor-clan').value.trim();
+            const subHallsRaw = document.getElementById('manor-subhalls').value.trim();
+            const lore = document.getElementById('manor-lore').value.trim();
+
+            const subHalls = subHallsRaw.split(',').map(s => s.trim()).filter(Boolean);
+            if (subHalls.length === 0) subHalls.push("Chính Sảnh", "Hậu Viện");
+
+            const payload = {
+                name,
+                clan,
+                subHalls,
+                lore,
+                ownerKey: currentNobleKey,
+                creatorKey: currentNobleKey,
+                creatorId: currentUser ? currentUser.uid : "anonymous-noble",
+                creatorName: currentNobleAlias || "Quý Nhân Khai Phủ",
+                createdAt: Date.now()
+            };
+
+            const btn = document.getElementById('manor-submit-btn');
+            btn.disabled = true;
+
+            try {
+                let createdId = "manor-" + Date.now();
+                if (db && currentUser && !currentUser.uid.startsWith("local-")) {
+                    const manorsCol = collection(db, 'artifacts', appId, 'public', 'data', 'custom_manors');
+                    const docRef = await addDoc(manorsCol, payload);
+                    createdId = docRef.id;
+                } else {
+                    payload.id = createdId;
+                    customManors.unshift(payload);
+                    saveLocalBackup();
+                    populatePalaceSelectOptions();
+                    populateRosterPalaceFilter();
+                    renderAllViews();
+                }
+
+                closeCreateManorModal();
+                switchMainTab('tab-palaces');
+                showImperialToast("Khai Phủ Thành Công", `Phủ đệ "${name}" đã được ghi vào bản đồ kinh thành.`);
+                setTimeout(() => openPalaceDetail(createdId), 200);
+            } catch (err) {
+                console.error("Lỗi khai phủ lập gia:", err);
+                showImperialToast("Lỗi Triều Đình", "Không thể lập phủ đệ lúc này, xin thử lại.", "error");
+            } finally {
+                btn.disabled = false;
+            }
+        };
+
+        window.confirmDeleteManor = function(manorId, manorName) {
+            showImperialConfirm(
+                "Thu Hồi Phủ Đệ",
+                `Quý nhân có chắc chắn muốn thu hồi phủ đệ "${manorName}" khỏi bản đồ không?`,
+                async () => {
+                    try {
+                        if (db && currentUser && !currentUser.uid.startsWith("local-")) {
+                            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'custom_manors', manorId));
+                        } else {
+                            customManors = customManors.filter(m => m.id !== manorId);
+                            saveLocalBackup();
+                            populatePalaceSelectOptions();
+                            populateRosterPalaceFilter();
+                            renderAllViews();
+                        }
+                        if (selectedPalaceId === manorId) closePalaceDetail();
+                        showImperialToast("Đã Thu Hồi Phủ Đệ", `Đã thu hồi ${manorName}.`);
+                    } catch (err) {
+                        showImperialToast("Lỗi Thao Tác", "Không thể thu hồi phủ đệ lúc này.", "error");
+                    }
+                }
+            );
+        };
+
+        // =====================================================================
+        // BIỂU MẪU LẬP & TU SỬA HỒ SƠ NHÂN VẬT
+        // =====================================================================
+        function populatePalaceSelectOptions() {
+            const select = document.getElementById('oc-palace-select');
+            if (!select) return;
+            const prevVal = select.value;
+            select.innerHTML = "";
+
+            const innerGroup = document.createElement('optgroup');
+            innerGroup.label = "Khu A — 16 Cung Nội Đình";
+            BASE_PALACES_DATA.filter(p => p.zone === "INNER").forEach(p => {
+                const opt = document.createElement('option');
+                opt.value = p.id;
+                opt.textContent = p.name;
+                innerGroup.appendChild(opt);
+            });
+            select.appendChild(innerGroup);
+
+            const outerGroup = document.createElement('optgroup');
+            outerGroup.label = "Khu B — 3 Vương Phủ Hoàng Thất";
+            BASE_PALACES_DATA.filter(p => p.zone === "OUTER").forEach(p => {
+                const opt = document.createElement('option');
+                opt.value = p.id;
+                opt.textContent = p.name;
+                outerGroup.appendChild(opt);
+            });
+            select.appendChild(outerGroup);
+
+            if (customManors.length > 0) {
+                const customGroup = document.createElement('optgroup');
+                customGroup.label = "Khu C — Phủ Đệ Gia Tộc Tự Lập";
+                customManors.forEach(m => {
+                    const opt = document.createElement('option');
+                    opt.value = m.id;
+                    opt.textContent = `${m.name}${m.clan ? ` (${m.clan})` : ''}`;
+                    customGroup.appendChild(opt);
+                });
+                select.appendChild(customGroup);
+            }
+
+            if (prevVal) select.value = prevVal;
+            updateSubHallOptions();
+        }
+
+        window.updateSubHallOptions = function() {
+            const palaceId = document.getElementById('oc-palace-select').value;
+            const palace = getAllPalacesAndManors().find(p => p.id === palaceId);
+            const subSelect = document.getElementById('oc-subhall-select');
+            subSelect.innerHTML = "";
+            if (palace && palace.subHalls) {
+                palace.subHalls.forEach(hall => {
+                    const opt = document.createElement('option');
+                    opt.value = hall;
+                    opt.textContent = hall;
+                    subSelect.appendChild(opt);
+                });
+            }
+        };
+
+        function countWords(text) {
+            const trimmed = text.trim();
+            if (!trimmed) return 0;
+            return trimmed.split(/\s+/).length;
+        }
+
+        window.updateWordCounter = function(textarea) {
+            const words = countWords(textarea.value);
+            const counterEl = document.getElementById('oc-desc-counter');
+            counterEl.textContent = `${words} / 1000 chữ`;
+            if (words > 1000) {
+                counterEl.classList.add('text-[#B82923]', 'underline');
+            } else {
+                counterEl.classList.remove('text-[#B82923]', 'underline');
+            }
+        };
+
+        window.updateFormImagePreview = function(inputId, previewId, fallbackUrl) {
+            const url = document.getElementById(inputId).value.trim();
+            const imgEl = document.getElementById(previewId);
+            if (!imgEl) return;
+            imgEl.src = url || fallbackUrl;
+            imgEl.onerror = () => { imgEl.src = fallbackUrl; };
+        };
+
+        window.handleImageFile = function(inputEl, targetInputId, previewId) {
+            const file = inputEl.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = targetInputId.includes('cover') ? 800 : 420;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) {
+                            h = Math.round((h * maxDim) / w);
+                            w = maxDim;
+                        } else {
+                            w = Math.round((w * maxDim) / h);
+                            h = maxDim;
+                        }
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+                    document.getElementById(targetInputId).value = compressedDataUrl;
+                    if (previewId) {
+                        document.getElementById(previewId).src = compressedDataUrl;
+                    }
+                    showImperialToast("Đã Thỉnh Họa Ảnh", "Họa ảnh đã được đưa vào hồ sơ.");
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.openCreateCharacterModal = function(presetPalaceId = null) {
+            document.getElementById('oc-character-form').reset();
+            document.getElementById('oc-edit-id').value = "";
+            document.getElementById('oc-modal-title').textContent = "LẬP HỒ SƠ NHÂN VẬT MỚI";
+            document.getElementById('oc-submit-btn').innerHTML = `<i class="fa-solid fa-stamp"></i><span>Ghi Vào Sổ Bộ</span>`;
+            document.getElementById('oc-desc-counter').textContent = "0 / 1000 chữ";
+            document.getElementById('preview-oc-avatar').src = "https://placehold.co/120x120/8B1E1E/F7F2E7?text=Chan+Dung";
+            document.getElementById('preview-oc-cover').src = "https://placehold.co/160x100/5C110E/DFC384?text=Buc+Truong";
+
+            populatePalaceSelectOptions();
+            if (presetPalaceId) {
+                document.getElementById('oc-palace-select').value = presetPalaceId;
+                updateSubHallOptions();
+            }
+
+            const modal = document.getElementById('oc-form-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.openEditCharacterModal = function(charId) {
+            const char = cloudCharacters.find(c => c.id === charId);
+            if (!char) return;
+
+            closeCharacterDetailModal();
+            populatePalaceSelectOptions();
+
+            document.getElementById('oc-edit-id').value = char.id;
+            document.getElementById('oc-modal-title').textContent = "TU SỬA HỒ SƠ NHÂN VẬT";
+            document.getElementById('oc-submit-btn').innerHTML = `<i class="fa-solid fa-stamp"></i><span>Lưu Bản Tu Sửa</span>`;
+
+            document.getElementById('oc-palace-select').value = char.palaceId;
+            updateSubHallOptions();
+            document.getElementById('oc-subhall-select').value = char.subHall || "Chánh Điện";
+            document.getElementById('oc-rank-select').value = char.rank;
+            document.getElementById('oc-avatar-url').value = char.avatarUrl || "";
+            document.getElementById('oc-cover-url').value = char.coverUrl || "";
+            updateFormImagePreview('oc-avatar-url', 'preview-oc-avatar', FALLBACK_AVATAR);
+            updateFormImagePreview('oc-cover-url', 'preview-oc-cover', FALLBACK_COVER);
+
+            document.getElementById('oc-name').value = char.name || "";
+            document.getElementById('oc-title').value = char.title || "";
+            document.getElementById('oc-age').value = char.age || "";
+            document.getElementById('oc-origin').value = char.origin || "";
+            document.getElementById('oc-confidant').value = char.confidant || "";
+            document.getElementById('oc-description').value = char.description || "";
+            updateWordCounter(document.getElementById('oc-description'));
+
+            const modal = document.getElementById('oc-form-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeCreateCharacterModal = function() {
+            const modal = document.getElementById('oc-form-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.handleSaveCharacter = async function(event) {
+            event.preventDefault();
+
+            const descText = document.getElementById('oc-description').value.trim();
+            const wordCount = countWords(descText);
+            if (wordCount > 1000) {
+                showImperialToast("Vượt Quá 1000 Chữ", `Mô tả nhân vật hiện có ${wordCount}/1000 chữ. Xin rút gọn bớt trước khi ghi sổ.`, "error");
+                return;
+            }
+
+            const editId = document.getElementById('oc-edit-id').value;
+            const payload = {
+                palaceId: document.getElementById('oc-palace-select').value,
+                subHall: document.getElementById('oc-subhall-select').value,
+                rank: document.getElementById('oc-rank-select').value,
+                avatarUrl: document.getElementById('oc-avatar-url').value.trim() || FALLBACK_AVATAR,
+                coverUrl: document.getElementById('oc-cover-url').value.trim() || FALLBACK_COVER,
+                name: document.getElementById('oc-name').value.trim(),
+                title: document.getElementById('oc-title').value.trim(),
+                age: document.getElementById('oc-age').value.trim(),
+                origin: document.getElementById('oc-origin').value.trim(),
+                confidant: document.getElementById('oc-confidant').value.trim(),
+                description: descText,
+                ownerKey: currentNobleKey,
+                creatorId: currentUser ? currentUser.uid : "anonymous-noble",
+                creatorName: currentNobleAlias || "Quý Nhân Nhập Cung",
+                updatedAt: Date.now()
+            };
+
+            const submitBtn = document.getElementById('oc-submit-btn');
+            submitBtn.disabled = true;
+
+            try {
+                if (db && currentUser && !currentUser.uid.startsWith("local-")) {
+                    const charsCol = collection(db, 'artifacts', appId, 'public', 'data', 'characters');
+                    if (editId) {
+                        const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'characters', editId);
+                        await updateDoc(docRef, payload);
+                        showImperialToast("Tu Sửa Thành Công", `Hồ sơ của ${payload.name} đã được cập nhật.`);
+                    } else {
+                        payload.createdAt = Date.now();
+                        await addDoc(charsCol, payload);
+                        showImperialToast("Ghi Sổ Thành Công", `Nhân vật ${payload.name} đã được lưu vào sổ bộ công khai.`);
+                    }
+                } else {
+                    if (editId) {
+                        const idx = cloudCharacters.findIndex(c => c.id === editId);
+                        if (idx !== -1) cloudCharacters[idx] = { ...cloudCharacters[idx], ...payload };
+                    } else {
+                        payload.id = "oc-" + Date.now();
+                        payload.createdAt = Date.now();
+                        cloudCharacters.unshift(payload);
+                    }
+                    saveLocalBackup();
+                    renderAllViews();
+                    showImperialToast("Ghi Sổ Thành Công", `Hồ sơ ${payload.name} đã được lưu bền vững.`);
+                }
+
+                closeCreateCharacterModal();
+                openPalaceDetail(payload.palaceId);
+            } catch (err) {
+                console.error("Lỗi khi ghi sổ bộ:", err);
+                showImperialToast("Lỗi Triều Đình", "Không thể ghi hồ sơ lúc này, xin thử lại.", "error");
+            } finally {
+                submitBtn.disabled = false;
+            }
+        };
+
+        window.confirmDeleteCharacter = function(charId, charName) {
+            showImperialConfirm(
+                "Xóa Khỏi Sổ Bộ",
+                `Quý nhân có chắc chắn muốn xóa hồ sơ của "${charName}" khỏi sổ bộ không?`,
+                async () => {
+                    try {
+                        if (db && currentUser && !currentUser.uid.startsWith("local-")) {
+                            const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'characters', charId);
+                            await deleteDoc(docRef);
+                        } else {
+                            cloudCharacters = cloudCharacters.filter(c => c.id !== charId);
+                            saveLocalBackup();
+                            renderAllViews();
+                        }
+                        closeCharacterDetailModal();
+                        showImperialToast("Đã Xóa Hồ Sơ", `Đã rút hồ sơ của ${charName} khỏi sổ bộ.`);
+                    } catch (err) {
+                        showImperialToast("Lỗi Thao Tác", "Không thể xóa hồ sơ lúc này.", "error");
+                    }
+                }
+            );
+        };
+
+        // =====================================================================
+        // XEM CHI TIẾT KIM SÁCH NHÂN VẬT
+        // =====================================================================
+        window.openCharacterDetailModal = function(charId) {
+            const char = getAllCharacters().find(c => c.id === charId);
+            if (!char) return;
+
+            const palace = getAllPalacesAndManors().find(p => p.id === char.palaceId);
+            const isOwner = isOwnedByCurrentNoble(char);
+
+            const coverImg = document.getElementById('view-oc-cover');
+            coverImg.src = char.coverUrl || FALLBACK_COVER;
+            coverImg.onerror = () => { coverImg.src = FALLBACK_COVER; };
+
+            const avatarImg = document.getElementById('view-oc-avatar');
+            avatarImg.src = char.avatarUrl || FALLBACK_AVATAR;
+            avatarImg.onerror = () => { avatarImg.src = FALLBACK_AVATAR; };
+
+            document.getElementById('view-oc-rank').textContent = char.rank;
+            document.getElementById('view-oc-status-tag').textContent = palace ? palace.name : "Đã Định Thân";
+            document.getElementById('view-oc-name').textContent = char.name;
+            document.getElementById('view-oc-palace').textContent = `Nơi ngự: ${palace ? palace.name : 'Tử Cấm Thành'} — ${char.subHall || 'Chánh Điện'}`;
+
+            document.getElementById('view-oc-title').textContent = char.title || "Không có";
+            document.getElementById('view-oc-age').textContent = char.age;
+            document.getElementById('view-oc-origin').textContent = char.origin;
+            document.getElementById('view-oc-confidant').textContent = char.confidant || "Chưa ghi chép tâm phúc";
+            document.getElementById('view-oc-description').textContent = char.description;
+            document.getElementById('view-oc-creator').textContent = char.creatorName || "Triều Đình Xuyến Quan Nhiêu";
+
+            const ownerActions = document.getElementById('view-oc-owner-actions');
+            if (isOwner) {
+                ownerActions.classList.remove('hidden');
+                ownerActions.classList.add('flex');
+                document.getElementById('view-oc-edit-btn').onclick = () => openEditCharacterModal(char.id);
+                document.getElementById('view-oc-delete-btn').onclick = () => confirmDeleteCharacter(char.id, char.name);
+            } else {
+                ownerActions.classList.add('hidden');
+                ownerActions.classList.remove('flex');
+            }
+
+            const modal = document.getElementById('oc-detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeCharacterDetailModal = function() {
+            const modal = document.getElementById('oc-detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return "";
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // Gắn sự kiện & khởi chạy ứng dụng
+        document.getElementById('btn-enter-palace').addEventListener('click', () => enterPalace(false));
+        document.getElementById('btn-quick-seal').addEventListener('click', () => enterPalace(true));
+        document.getElementById('noble-alias-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') enterPalace(false);
+        });
+        document.getElementById('noble-passcode-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') enterPalace(false);
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadLocalBackup();
+            populatePalaceSelectOptions();
+            populateRosterPalaceFilter();
+            renderAllViews();
+            autoRestorePreviousNobleSession();
+            initFirebase();
+        });
+    </script>
+</body>
+</html>
