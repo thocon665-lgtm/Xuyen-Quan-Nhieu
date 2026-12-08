@@ -223,7 +223,7 @@
             </div>
 
             <p class="text-sm sm:text-base text-[#4A382E] leading-relaxed italic mt-3 mb-6 px-2">
-                "Hoàng quyền giao thoa, lục cung khai môn tuyển tú. Chư vị quý nhân xin hãy trình danh xưng và mã khế ước để bước qua cổng Ngọ Môn, lưu danh vào kim sách triều đình."
+                "Hoàng quyền giao thoa, lục cung khai môn tuyển tú. Chư vị quý nhân hãy dùng Email và Mật khẩu để đăng nhập, lưu danh vào kim sách triều đình và tiếp tục hành trình của mình."
             </p>
 
             <!-- Đăng ký / Đăng nhập tài khoản -->
@@ -623,7 +623,7 @@
                                 HỒ SƠ NHÂN VẬT & PHỦ ĐỆ CỦA BỔN NHÂN
                             </h2>
                             <p class="text-xs sm:text-sm text-[#5A493E] mt-1">
-                                Quy tụ các nhân vật và phủ đệ do quý nhân <strong id="my-chars-owner-label" class="text-[#8E1E19]">...</strong> khởi tạo. Mọi dữ liệu đều được lưu bền vững và tự động hiện diện lại khi đăng nhập bằng đúng Danh Xưng & Mã Khế Ước.
+                                Quy tụ các nhân vật và phủ đệ do quý nhân <strong id="my-chars-owner-label" class="text-[#8E1E19]">...</strong> khởi tạo. Dữ liệu được đồng bộ với tài khoản Email và tự động khôi phục khi đăng nhập trên thiết bị khác.
                             </p>
                         </div>
                         <div class="flex flex-wrap gap-2 shrink-0">
@@ -1249,7 +1249,7 @@
             { id: "phu-hoang-muoi", zone: "OUTER", name: "Phủ Hoàng Muội / Quận Chúa", subHalls: ["Phủ Đại Quận Chúa", "Phủ Nhị Quận Chúa"], defaultPlot: "Phủ đệ dành cho các vị Quận Chúa, Công Chúa và Quận Mã hoàng thất." }
         ];
 
-        // 2. TRẠNG THÁI & LƯU TRỮ SONG SONG (LOCALSTORAGE + FIRESTORE)
+        // 2. TRẠNG THÁI & LƯU TRỮ (LOCAL BACKUP + SUPABASE CLOUD)
         const STORAGE_KEYS = {
             CHARS: "XQ_CHARS_V3",
             MANORS: "XQ_MANORS_V3",
@@ -1367,18 +1367,6 @@
             if (targetTabId === 'tab-roster') renderPublicRoster();
             if (targetTabId === 'tab-my-chars') renderMyCharacters();
         };
-
-        // Mã định danh bền vững theo Danh Xưng + Mã Khế Ước
-        function buildPersistentOwnerKey(alias, passcode) {
-            const raw = `${alias.trim().toLowerCase()}::${passcode.trim()}`;
-            let hash = 0;
-            for (let i = 0; i < raw.length; i++) {
-                const chr = raw.charCodeAt(i);
-                hash = ((hash << 5) - hash) + chr;
-                hash |= 0;
-            }
-            return "noble_" + Math.abs(hash).toString(36) + "_" + encodeURIComponent(alias.trim().toLowerCase()).replace(/%/g, "");
-        }
 
         function getAllPalacesAndManors() {
             const mappedManors = customManors.map(m => ({
