@@ -1549,7 +1549,7 @@
             currentNobleKey = ownerKey;
 
             try {
-                localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify({ alias, passcode, ownerKey }));
+                localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify({ alias, ownerKey }));
             } catch (e) {}
 
             // Phiên người chơi được Supabase Auth lưu bền vững trên thiết bị.
