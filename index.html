@@ -226,48 +226,23 @@
                 "Hoàng quyền giao thoa, lục cung khai môn tuyển tú. Chư vị quý nhân xin hãy trình danh xưng và mã khế ước để bước qua cổng Ngọ Môn, lưu danh vào kim sách triều đình."
             </p>
 
-            <!-- Biểu mẫu Khai danh / Hồi cung -->
+            <!-- Đăng ký / Đăng nhập tài khoản -->
             <div class="bg-[#F2E9D5] border border-[#C6A461] rounded-lg p-5 text-left space-y-4 shadow-inner">
-                <div>
-                    <label for="noble-alias-input" class="block text-xs font-bold uppercase tracking-wider text-[#6E130F] mb-1.5">
-                        <i class="fa-solid fa-feather-pointed mr-1"></i> Danh Xưng Quý Nhân
-                    </label>
-                    <input
-                        type="text"
-                        id="noble-alias-input"
-                        placeholder="Ví dụ: Thẩm Thanh Uyển, Cố Trường An..."
-                        class="w-full px-3.5 py-2.5 bg-[#FAF5E8] border border-[#B68B3A] rounded-lg text-[#241914] text-sm focus:outline-none focus:border-[#8E1E19] focus:ring-1 focus:ring-[#8E1E19]"
-                    >
+                <div><label for="noble-alias-input" class="block text-xs font-bold uppercase tracking-wider text-[#6E130F] mb-1.5"><i class="fa-solid fa-feather-pointed mr-1"></i> Danh Xưng Quý Nhân</label>
+                    <input type="text" id="noble-alias-input" autocomplete="nickname" placeholder="Tên hiển thị trong cung..." class="w-full px-3.5 py-2.5 bg-[#FAF5E8] border border-[#B68B3A] rounded-lg text-[#241914] text-sm focus:outline-none focus:border-[#8E1E19] focus:ring-1 focus:ring-[#8E1E19]"></div>
+                <div><label for="noble-email-input" class="block text-xs font-bold uppercase tracking-wider text-[#6E130F] mb-1.5"><i class="fa-solid fa-envelope mr-1"></i> Địa Chỉ Email</label>
+                    <input type="email" id="noble-email-input" autocomplete="email" required placeholder="email@example.com" class="w-full px-3.5 py-2.5 bg-[#FAF5E8] border border-[#B68B3A] rounded-lg text-[#241914] text-sm focus:outline-none focus:border-[#8E1E19] focus:ring-1 focus:ring-[#8E1E19]"></div>
+                <div><label for="noble-password-input" class="block text-xs font-bold uppercase tracking-wider text-[#6E130F] mb-1.5"><i class="fa-solid fa-key mr-1"></i> Mật Khẩu</label>
+                    <input type="password" id="noble-password-input" autocomplete="current-password" minlength="8" required placeholder="Tối thiểu 8 ký tự" class="w-full px-3.5 py-2.5 bg-[#FAF5E8] border border-[#B68B3A] rounded-lg text-[#241914] text-sm focus:outline-none focus:border-[#8E1E19] focus:ring-1 focus:ring-[#8E1E19]">
+                    <p class="text-[11px] text-[#6B574B] mt-1.5 leading-relaxed">Tài khoản được xác thực bằng Email và Mật khẩu. Không chia sẻ mật khẩu với bất kỳ ai.</p></div>
+                <div class="pt-1 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button type="button" id="btn-enter-palace" class="btn-imperial py-3 px-4 rounded-lg font-imperial font-bold text-base tracking-wide flex items-center justify-center gap-2 cursor-pointer"><i class="fa-solid fa-torii-gate"></i><span>Đăng Nhập</span></button>
+                    <button type="button" id="btn-register-account" class="btn-gold py-3 px-4 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer"><i class="fa-solid fa-user-plus text-[#8E1E19]"></i><span>Khai Tài Khoản</span></button>
                 </div>
-
-                <div>
-                    <label for="noble-passcode-input" class="block text-xs font-bold uppercase tracking-wider text-[#6E130F] mb-1.5">
-                        <i class="fa-solid fa-key mr-1"></i> Mã Khế Ước Cá Nhân
-                    </label>
-                    <input
-                        type="password"
-                        id="noble-passcode-input"
-                        placeholder="Nhập mật khẩu khế ước để giữ trọn hồ sơ khi hồi cung..."
-                        class="w-full px-3.5 py-2.5 bg-[#FAF5E8] border border-[#B68B3A] rounded-lg text-[#241914] text-sm focus:outline-none focus:border-[#8E1E19] focus:ring-1 focus:ring-[#8E1E19]"
-                    >
-                    <p class="text-[11px] text-[#6B574B] mt-1.5 leading-relaxed">
-                        * Khi quay lại lần sau, chỉ cần nhập đúng Danh Xưng cùng Mã Khế Ước, toàn bộ nhân vật và phủ đệ do quý nhân lập ra sẽ tự động hiện diện nguyên vẹn.
-                    </p>
-                </div>
-
-                <div class="pt-1 flex flex-col sm:flex-row gap-3">
-                    <button type="button" id="btn-enter-palace" class="btn-imperial flex-1 py-3 px-5 rounded-lg font-imperial font-bold text-base tracking-wide flex items-center justify-center gap-2 cursor-pointer">
-                        <i class="fa-solid fa-torii-gate"></i>
-                        <span>Khai Danh Nhập Cung</span>
-                    </button>
-                    <button type="button" id="btn-quick-seal" class="btn-gold py-3 px-4 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer" title="Dùng Ấn Tín Tạm Thời">
-                        <i class="fa-solid fa-stamp text-[#8E1E19]"></i>
-                        <span>Ấn Tín Nhanh</span>
-                    </button>
-                </div>
+                <button type="button" id="btn-forgot-password" class="w-full text-xs text-[#7A241D] underline underline-offset-2 py-1">Quên mật khẩu? Gửi liên kết khôi phục qua Email</button>
             </div>
 
-            <!-- Nút Xuất Tệp Website & Sao Chép Mã Nguồn ngay tại cổng -->
+            <!-- Nút Xuất Tệp Website            <!-- Nút Xuất Tệp Website & Sao Chép Mã Nguồn ngay tại cổng -->
             <div class="mt-5 pt-4 border-t border-[#D8C7A6] flex flex-wrap items-center justify-center gap-2.5">
                 <button type="button" onclick="exportStandaloneHtmlFile()" class="btn-gold px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer">
                     <i class="fa-solid fa-file-export text-[#8E1E19]"></i>
@@ -1420,186 +1395,213 @@
             return [...BASE_PALACES_DATA, ...mappedManors];
         }
 
-        // Kết nối Supabase và đồng bộ sổ bộ nhân vật.
-        let supabaseInitPromise = null;
-        let characterRealtimeChannel = null;
+        // Supabase Auth Email/Mật khẩu và đồng bộ dữ liệu người chơi.
+        let supabaseInitPromise = null, characterRealtimeChannel = null, worldRealtimeChannel = null;
+        let authListenerRegistered = false, currentWorldStateLoaded = false, passwordRecoveryPrompted = false;
+
         function mapCharacterRow(row) {
             const extra = row.app_data && typeof row.app_data === "object" ? row.app_data : {};
             return { ...extra, id: row.id, name: row.name || extra.name || "", age: row.age || extra.age || "",
                 origin: row.origin || extra.origin || "", title: extra.title || row.family_name || "",
                 description: extra.description || row.biography || "", avatarUrl: extra.avatarUrl || row.image_url || FALLBACK_AVATAR,
-                ownerKey: extra.ownerKey || "", creatorId: row.owner_id, creatorName: extra.creatorName || "Quý Nhân",
+                ownerKey: extra.ownerKey || row.owner_id || "", creatorId: row.owner_id, creatorName: extra.creatorName || "Quý Nhân",
                 createdAt: row.created_at ? new Date(row.created_at).getTime() : (extra.createdAt || Date.now()),
                 updatedAt: row.updated_at ? new Date(row.updated_at).getTime() : (extra.updatedAt || Date.now()) };
         }
         async function refreshCharactersFromSupabase() {
-            if (!currentUser) return;
-            const pendingLocal = cloudCharacters.filter(c => String(c.id || "").startsWith("oc-"));
+            if (!currentUser?.uid) return;
             const { data, error } = await supabase.from("characters").select("*").order("created_at", { ascending: false });
             if (error) throw error;
-            const remoteCharacters = (data || []).map(mapCharacterRow);
-            cloudCharacters = [...remoteCharacters, ...pendingLocal];
-            saveLocalBackup();
-            renderAllViews();
+            cloudCharacters = (data || []).map(mapCharacterRow); saveLocalBackup(); renderAllViews();
         }
-
+        async function loadPlayerWorldState() {
+            if (!currentUser?.uid || currentWorldStateLoaded) return;
+            const { data, error } = await supabase.from("player_world_state").select("custom_manors,palace_custom_plots").eq("user_id", currentUser.uid).maybeSingle();
+            if (error) throw error;
+            if (data) {
+                customManors = Array.isArray(data.custom_manors) ? data.custom_manors : [];
+                palaceCustomPlots = data.palace_custom_plots && typeof data.palace_custom_plots === "object" ? data.palace_custom_plots : {};
+            } else {
+                const legacy = (() => { try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.SESSION) || "null"); } catch (_) { return null; } })();
+                const legacyKey = legacy?.ownerKey || "";
+                if (legacyKey) customManors = customManors.filter(m => (m.ownerKey || m.creatorKey) === legacyKey);
+                else customManors = [];
+                await persistPlayerWorldState();
+            }
+            currentWorldStateLoaded = true; saveLocalBackup();
+        }
+        async function persistPlayerWorldState() {
+            if (!currentUser?.uid) throw new Error("Vui lòng đăng nhập trước khi lưu.");
+            const { error } = await supabase.from("player_world_state").upsert({
+                user_id: currentUser.uid, custom_manors: customManors,
+                palace_custom_plots: palaceCustomPlots, updated_at: new Date().toISOString()
+            }, { onConflict: "user_id" });
+            if (error) throw error;
+            currentWorldStateLoaded = true; saveLocalBackup();
+        }
         async function migrateLocalCharactersToSupabase() {
-            const pending = cloudCharacters.filter(c => String(c.id || "").startsWith("oc-"));
-            const migratedIds = [];
+            const legacy = (() => { try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.SESSION) || "null"); } catch (_) { return null; } })();
+            const legacyKey = legacy?.ownerKey || "";
+            if (!legacyKey) return;
+            const pending = cloudCharacters.filter(c => String(c.id || "").startsWith("oc-") && c.ownerKey === legacyKey);
+            const migrated = [];
             for (const character of pending) {
-                try {
-                    const row = characterToSupabaseRow(character);
-                    row.created_at = character.createdAt ? new Date(character.createdAt).toISOString() : new Date().toISOString();
-                    const { error } = await supabase.from("characters").insert(row);
-                    if (error) throw error;
-                    migratedIds.push(character.id);
-                } catch (error) {
-                    console.warn("Chưa thể chuyển hồ sơ cũ lên Supabase:", character.name, error);
-                }
+                const payload = { ...character, ownerKey: currentUser.uid, creatorId: currentUser.uid, creatorName: currentNobleAlias || character.creatorName || "Quý Nhân" };
+                const row = characterToSupabaseRow(payload);
+                row.created_at = character.createdAt ? new Date(character.createdAt).toISOString() : new Date().toISOString();
+                const { error } = await supabase.from("characters").insert(row);
+                if (error) throw error;
+                migrated.push(character.id);
             }
-            if (migratedIds.length) {
-                cloudCharacters = cloudCharacters.filter(c => !migratedIds.includes(c.id));
-                saveLocalBackup();
-            }
+            if (migrated.length) { cloudCharacters = cloudCharacters.filter(c => !migrated.includes(c.id)); saveLocalBackup(); }
         }
-
         function subscribeToPublicData() {
-            if (!currentUser) return;
+            if (!currentUser?.uid) return;
             if (characterRealtimeChannel) supabase.removeChannel(characterRealtimeChannel);
+            if (worldRealtimeChannel) supabase.removeChannel(worldRealtimeChannel);
             characterRealtimeChannel = supabase.channel("xq-characters-live")
-                .on("postgres_changes", { event: "*", schema: "public", table: "characters" }, () => {
-                    refreshCharactersFromSupabase().catch(err => console.warn("Lỗi đồng bộ nhân vật:", err));
+                .on("postgres_changes", { event: "*", schema: "public", table: "characters" }, () => refreshCharactersFromSupabase().catch(err => console.warn("Lỗi đồng bộ nhân vật:", err)))
+                .subscribe();
+            worldRealtimeChannel = supabase.channel("xq-world-" + currentUser.uid)
+                .on("postgres_changes", { event: "*", schema: "public", table: "player_world_state", filter: "user_id=eq." + currentUser.uid }, payload => {
+                    if (payload.new && payload.new.user_id === currentUser?.uid) {
+                        customManors = Array.isArray(payload.new.custom_manors) ? payload.new.custom_manors : [];
+                        palaceCustomPlots = payload.new.palace_custom_plots && typeof payload.new.palace_custom_plots === "object" ? payload.new.palace_custom_plots : {};
+                        saveLocalBackup(); renderAllViews();
+                    }
                 }).subscribe();
-            refreshCharactersFromSupabase().catch(err => {
-                console.error("Lỗi tải sổ bộ nhân vật:", err);
-                showImperialToast("Chưa Tải Được Sổ Bộ", err.message || "Xin kiểm tra kết nối Supabase.", "error");
-            });
+            refreshCharactersFromSupabase().catch(err => showImperialToast("Chưa Tải Được Sổ Bộ", err.message || "Xin kiểm tra kết nối Supabase.", "error"));
+        }
+        async function promptPasswordRecovery() {
+            if (passwordRecoveryPrompted) return;
+            passwordRecoveryPrompted = true;
+            const next = window.prompt("Nhập mật khẩu mới (ít nhất 8 ký tự):");
+            if (!next) return;
+            if (next.length < 8) { showImperialToast("Mật Khẩu Chưa Đủ Mạnh", "Mật khẩu mới cần ít nhất 8 ký tự.", "error"); return; }
+            const { error } = await supabase.auth.updateUser({ password: next });
+            if (error) showImperialToast("Không Đổi Được Mật Khẩu", error.message, "error");
+            else showImperialToast("Đổi Mật Khẩu Thành Công", "Mật khẩu mới đã được cập nhật.");
         }
         async function initSupabase() {
             if (supabaseInitPromise) return supabaseInitPromise;
             supabaseInitPromise = (async () => {
-                const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
-                if (sessionError) throw sessionError;
-                let user = sessionData.session?.user || null;
-                if (!user) {
-                    const { data, error } = await supabase.auth.signInAnonymously();
-                    if (error) throw error;
-                    user = data.user;
+                const { data, error } = await supabase.auth.getSession();
+                if (error) throw error;
+                const user = data.session?.user || null;
+                if (!user) { currentUser = null; return null; }
+                currentUser = { uid: user.id, email: user.email || "", isAnonymous: false };
+                if (!authListenerRegistered) {
+                    supabase.auth.onAuthStateChange((event, session) => {
+                        if (event === "SIGNED_OUT" || !session?.user) {
+                            currentUser = null; currentNobleAlias = ""; currentNobleKey = ""; currentWorldStateLoaded = false; supabaseInitPromise = null;
+                            if (characterRealtimeChannel) { supabase.removeChannel(characterRealtimeChannel); characterRealtimeChannel = null; }
+                            if (worldRealtimeChannel) { supabase.removeChannel(worldRealtimeChannel); worldRealtimeChannel = null; }
+                            document.getElementById("inner-palace-app")?.classList.add("hidden");
+                            document.getElementById("palace-gate-screen")?.classList.remove("hidden"); return;
+                        }
+                        currentUser = { uid: session.user.id, email: session.user.email || "", isAnonymous: false };
+                        if (event === "PASSWORD_RECOVERY") window.setTimeout(() => promptPasswordRecovery(), 250);
+                    });
+                    authListenerRegistered = true;
                 }
-                if (!user) throw new Error("Supabase chưa cấp được phiên người chơi.");
-                currentUser = { uid: user.id, isAnonymous: user.is_anonymous === true };
-                await migrateLocalCharactersToSupabase();
-                subscribeToPublicData();
-                supabase.auth.onAuthStateChange((_event, session) => {
-                    if (session?.user) {
-                        currentUser = { uid: session.user.id, isAnonymous: session.user.is_anonymous === true };
-                        subscribeToPublicData();
-                    }
-                });
+                await loadPlayerWorldState(); await migrateLocalCharactersToSupabase(); subscribeToPublicData();
                 return currentUser;
             })().catch(error => {
                 supabaseInitPromise = null; currentUser = null;
                 console.error("Lỗi khởi tạo Supabase:", error);
-                showImperialToast("Chưa Kết Nối Được Kho Dữ Liệu", "Không thể xác thực người chơi. Hãy bật Anonymous Sign-Ins trong Supabase Auth.", "error");
-                throw error;
+                showImperialToast("Chưa Kết Nối Được Kho Dữ Liệu", error.message || "Không thể tải dữ liệu tài khoản.", "error"); throw error;
             });
             return supabaseInitPromise;
         }
         function characterToSupabaseRow(payload) {
             return { owner_id: currentUser.uid, name: payload.name, age: payload.age || null, origin: payload.origin || null,
                 family_name: payload.title || null, biography: payload.description || null, image_url: payload.avatarUrl || null,
-                is_public: true, app_data: payload, updated_at: new Date().toISOString() };
+                is_public: true, app_data: { ...payload, ownerKey: currentUser.uid, creatorId: currentUser.uid }, updated_at: new Date().toISOString() };
         }
-        function autoRestorePreviousNobleSession() {
-            try {
-                const saved = localStorage.getItem(STORAGE_KEYS.SESSION);
-                if (saved) {
-                    const parsed = JSON.parse(saved);
-                    if (parsed && parsed.alias && parsed.ownerKey) {
-                        document.getElementById('noble-alias-input').value = parsed.alias;
-                        document.getElementById('noble-passcode-input').value = parsed.passcode || "";
-                        completeEnterPalace(parsed.alias, parsed.passcode || "", parsed.ownerKey, true);
-                    }
-                }
-            } catch (e) {}
-        }
-
-        function getAllCharacters() {
-            return cloudCharacters;
-        }
-
+        function getAllCharacters() { return cloudCharacters; }
         function isOwnedByCurrentNoble(item) {
-            if (!item) return false;
-            if (currentNobleKey && item.ownerKey && item.ownerKey === currentNobleKey) return true;
-            if (currentUser && item.creatorId && item.creatorId === currentUser.uid) return true;
-            return false;
+            if (!item || !currentUser?.uid) return false;
+            return item.creatorId === currentUser.uid || item.ownerKey === currentUser.uid;
         }
 
-        // =====================================================================
         // XỬ LÝ KHAI DANH NHẬP CUNG
-        // =====================================================================
-        async function enterPalace(useQuickSeal = false) {
-            const inputEl = document.getElementById('noble-alias-input');
-            const passEl = document.getElementById('noble-passcode-input');
-            let alias = inputEl.value.trim();
-            let passcode = passEl.value.trim();
-
-            if (useQuickSeal) {
-                if (!alias) {
-                    alias = "Quý Nhân #" + Math.floor(100 + Math.random() * 900);
+        async function enterPalace(mode = "login") {
+            const alias = document.getElementById("noble-alias-input").value.trim();
+            const email = document.getElementById("noble-email-input").value.trim().toLowerCase();
+            const password = document.getElementById("noble-password-input").value;
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showImperialToast("Email Chưa Hợp Lệ", "Xin nhập địa chỉ Email hợp lệ.", "error"); document.getElementById("noble-email-input").focus(); return; }
+            if (!password || password.length < 8) { showImperialToast("Mật Khẩu Chưa Hợp Lệ", "Mật khẩu cần có ít nhất 8 ký tự.", "error"); document.getElementById("noble-password-input").focus(); return; }
+            const login = document.getElementById("btn-enter-palace"), register = document.getElementById("btn-register-account");
+            login.disabled = true; register.disabled = true;
+            try {
+                if (mode === "register") {
+                    if (!alias) throw new Error("Xin nhập Danh Xưng Quý Nhân trước khi khai tài khoản.");
+                    const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { display_name: alias }, emailRedirectTo: window.location.origin } });
+                    if (error) throw error;
+                    if (!data.session) { showImperialToast("Đã Gửi Thư Xác Minh", "Hãy mở Email và xác nhận tài khoản, sau đó quay lại đăng nhập."); return; }
+                    await enterAuthenticatedUser(data.user, alias);
+                } else {
+                    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+                    if (error) throw error;
+                    const displayName = alias || data.user.user_metadata?.display_name || email.split("@")[0];
+                    if (alias && alias !== data.user.user_metadata?.display_name) {
+                        const { error: metaError } = await supabase.auth.updateUser({ data: { display_name: alias } });
+                        if (metaError) throw metaError;
+                    }
+                    await enterAuthenticatedUser(data.user, displayName);
                 }
-                const ownerKey = buildPersistentOwnerKey(alias, passcode || "quick-seal");
-                await completeEnterPalace(alias, passcode || "quick-seal", ownerKey, false);
-                return;
-            }
-
-            if (!alias) {
-                showImperialToast("Chưa Khai Danh Xưng", "Xin quý nhân hãy đề danh xưng trước khi bước qua cổng Ngọ Môn.", "error");
-                inputEl.focus();
-                return;
-            }
-
-            if (!passcode) {
-                showImperialToast("Chưa Nhập Mã Khế Ước", "Xin nhập Mã Khế Ước Cá Nhân để bảo vệ và nhận diện hồ sơ khi hồi cung.", "error");
-                passEl.focus();
-                return;
-            }
-
-            const ownerKey = buildPersistentOwnerKey(alias, passcode);
-            await completeEnterPalace(alias, passcode, ownerKey, false);
+            } catch (error) {
+                showImperialToast(mode === "register" ? "Khai Tài Khoản Thất Bại" : "Đăng Nhập Thất Bại", error.message || "Không thể xác thực tài khoản.", "error");
+            } finally { login.disabled = false; register.disabled = false; }
         }
-
-        async function completeEnterPalace(alias, passcode, ownerKey, isSilentRestore = false) {
+        async function enterAuthenticatedUser(user, alias) {
+            if (!user?.id) throw new Error("Supabase không trả về mã tài khoản hợp lệ.");
+            currentUser = { uid: user.id, email: user.email || "", isAnonymous: false };
+            currentNobleAlias = alias || user.user_metadata?.display_name || user.email?.split("@")[0] || "Quý Nhân";
+            currentNobleKey = user.id; currentWorldStateLoaded = false; supabaseInitPromise = null;
+            await initSupabase();
+            localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify({ alias: currentNobleAlias }));
+            await completeEnterPalace(currentNobleAlias);
+        }
+        async function requestPasswordReset() {
+            const email = document.getElementById("noble-email-input").value.trim().toLowerCase();
+            if (!email) { showImperialToast("Thiếu Email", "Nhập Email để nhận liên kết khôi phục mật khẩu.", "error"); return; }
+            const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + window.location.pathname });
+            if (error) showImperialToast("Không Gửi Được Email", error.message, "error");
+            else showImperialToast("Đã Gửi Liên Kết", "Nếu Email đã đăng ký, thư khôi phục sẽ được gửi đến hộp thư của bạn.");
+        }
+        async function autoRestorePreviousNobleSession() {
+            try {
+                const { data, error } = await supabase.auth.getSession(); if (error) throw error;
+                const user = data.session?.user; if (!user) return;
+                const alias = user.user_metadata?.display_name || user.email?.split("@")[0] || "Quý Nhân";
+                currentNobleAlias = alias; currentNobleKey = user.id; currentUser = { uid: user.id, email: user.email || "", isAnonymous: false };
+                await initSupabase(); await completeEnterPalace(alias, true);
+                if (window.location.hash.includes("type=recovery")) window.setTimeout(() => promptPasswordRecovery(), 300);
+            } catch (error) { console.warn("Không thể khôi phục phiên đăng nhập:", error); }
+        }
+        async function completeEnterPalace(alias, isSilentRestore = false) {
             currentNobleAlias = alias;
-            currentNobleKey = ownerKey;
-
-            try {
-                localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify({ alias, ownerKey }));
-            } catch (e) {}
-
-            // Phiên người chơi được Supabase Auth lưu bền vững trên thiết bị.
-
-            document.getElementById('header-noble-name').textContent = currentNobleAlias;
-            document.getElementById('my-chars-owner-label').textContent = currentNobleAlias;
-
-            document.getElementById('palace-gate-screen').classList.add('hidden');
-            document.getElementById('inner-palace-app').classList.remove('hidden');
-
+            try { localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify({ alias })); } catch (_) {}
+            document.getElementById("header-noble-name").textContent = alias;
+            document.getElementById("my-chars-owner-label").textContent = alias;
+            document.getElementById("palace-gate-screen").classList.add("hidden");
+            document.getElementById("inner-palace-app").classList.remove("hidden");
             renderAllViews();
-            if (!isSilentRestore) {
-                showImperialToast("Khai Môn Nghênh Đón", `Cung nghênh quý nhân ${currentNobleAlias} nhập cung! Hồ sơ và phủ đệ của quý nhân đã được khôi phục.`);
-            }
+            if (!isSilentRestore) showImperialToast("Khai Môn Nghênh Đón", `Cung nghênh quý nhân ${alias} nhập cung! Dữ liệu tài khoản đã được đồng bộ.`);
         }
-
-        window.leavePalaceGate = function() {
-            try {
-                localStorage.removeItem(STORAGE_KEYS.SESSION);
-            } catch (e) {}
-            document.getElementById('inner-palace-app').classList.add('hidden');
-            document.getElementById('palace-gate-screen').classList.remove('hidden');
+        window.leavePalaceGate = async function() {
+            try { await supabase.auth.signOut(); }
+            catch (error) { showImperialToast("Đăng Xuất Chưa Hoàn Tất", error.message, "error"); return; }
+            currentUser = null; currentNobleAlias = ""; currentNobleKey = ""; currentWorldStateLoaded = false; supabaseInitPromise = null;
+            if (characterRealtimeChannel) { await supabase.removeChannel(characterRealtimeChannel); characterRealtimeChannel = null; }
+            if (worldRealtimeChannel) { await supabase.removeChannel(worldRealtimeChannel); worldRealtimeChannel = null; }
+            document.getElementById("inner-palace-app").classList.add("hidden");
+            document.getElementById("palace-gate-screen").classList.remove("hidden");
         };
 
         // =====================================================================
+        // XUẤT WEBSITE (.HTML) & SAO CHÉP MÃ NGUỒN        // =====================================================================
         // XUẤT WEBSITE (.HTML) & SAO CHÉP MÃ NGUỒN
         // =====================================================================
         function getExportableHtmlContent() {
@@ -1815,27 +1817,14 @@
         window.savePalaceCustomPlot = async function() {
             if (!selectedPalaceId) return;
             const newText = document.getElementById('palace-plot-textarea').value.trim();
-            if (!newText) {
-                showImperialToast("Chưa Có Nội Dung", "Xin nhập ghi chú thế cục trước khi lưu.", "error");
-                return;
-            }
-
-            palaceCustomPlots[selectedPalaceId] = newText;
-            saveLocalBackup();
-            document.getElementById('detail-palace-plot-text').textContent = newText;
-            document.getElementById('edit-palace-plot-box').classList.add('hidden');
-
-            if (db && currentUser && !currentUser.uid.startsWith("local-")) {
-                try {
-                    const plotDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'palace_plots', selectedPalaceId);
-                    await setDoc(plotDocRef, {
-                        plotText: newText,
-                        updatedBy: currentNobleAlias,
-                        updatedAt: Date.now()
-                    }, { merge: true });
-                } catch (err) {}
-            }
-            showImperialToast("Đã Ghi Thế Cục", "Thế cục & mối quan hệ đã được lưu công khai.");
+            if (!newText) { showImperialToast("Chưa Có Nội Dung", "Xin nhập ghi chú thế cục trước khi lưu.", "error"); return; }
+            try {
+                await initSupabase(); if (!currentUser?.uid) throw new Error("Phiên đăng nhập đã hết hạn.");
+                palaceCustomPlots[selectedPalaceId] = newText; await persistPlayerWorldState();
+                document.getElementById('detail-palace-plot-text').textContent = newText;
+                document.getElementById('edit-palace-plot-box').classList.add('hidden');
+                showImperialToast("Đã Ghi Thế Cục", "Ghi chú cung điện đã được lưu trên máy chủ và đồng bộ đa thiết bị.");
+            } catch (err) { showImperialToast("Không Lưu Được Thế Cục", err.message || "Xin thử lại.", "error"); }
         };
 
         // =====================================================================
@@ -2088,20 +2077,12 @@
             btn.disabled = true;
 
             try {
-                let createdId = "manor-" + Date.now();
-                if (db && currentUser && !currentUser.uid.startsWith("local-")) {
-                    const manorsCol = collection(db, 'artifacts', appId, 'public', 'data', 'custom_manors');
-                    const docRef = await addDoc(manorsCol, payload);
-                    createdId = docRef.id;
-                } else {
-                    payload.id = createdId;
-                    customManors.unshift(payload);
-                    saveLocalBackup();
-                    populatePalaceSelectOptions();
-                    populateRosterPalaceFilter();
-                    renderAllViews();
-                }
-
+                await initSupabase();
+                if (!currentUser?.uid) throw new Error("Vui lòng đăng nhập để lập phủ đệ.");
+                const createdId = crypto.randomUUID ? crypto.randomUUID() : "manor-" + Date.now();
+                payload.id = createdId; payload.ownerKey = currentUser.uid; payload.creatorKey = currentUser.uid; payload.creatorId = currentUser.uid;
+                customManors.unshift(payload); await persistPlayerWorldState();
+                populatePalaceSelectOptions(); populateRosterPalaceFilter(); renderAllViews();
                 closeCreateManorModal();
                 switchMainTab('tab-palaces');
                 showImperialToast("Khai Phủ Thành Công", `Phủ đệ "${name}" đã được ghi vào bản đồ kinh thành.`);
@@ -2115,27 +2096,17 @@
         };
 
         window.confirmDeleteManor = function(manorId, manorName) {
-            showImperialConfirm(
-                "Thu Hồi Phủ Đệ",
-                `Quý nhân có chắc chắn muốn thu hồi phủ đệ "${manorName}" khỏi bản đồ không?`,
-                async () => {
-                    try {
-                        if (db && currentUser && !currentUser.uid.startsWith("local-")) {
-                            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'custom_manors', manorId));
-                        } else {
-                            customManors = customManors.filter(m => m.id !== manorId);
-                            saveLocalBackup();
-                            populatePalaceSelectOptions();
-                            populateRosterPalaceFilter();
-                            renderAllViews();
-                        }
-                        if (selectedPalaceId === manorId) closePalaceDetail();
-                        showImperialToast("Đã Thu Hồi Phủ Đệ", `Đã thu hồi ${manorName}.`);
-                    } catch (err) {
-                        showImperialToast("Lỗi Thao Tác", "Không thể thu hồi phủ đệ lúc này.", "error");
-                    }
-                }
-            );
+            showImperialConfirm("Thu Hồi Phủ Đệ", `Quý nhân có chắc chắn muốn thu hồi phủ đệ "${manorName}" khỏi bản đồ không?`, async () => {
+                try {
+                    await initSupabase(); if (!currentUser?.uid) throw new Error("Vui lòng đăng nhập lại.");
+                    const manor = customManors.find(m => m.id === manorId);
+                    if (!manor || manor.creatorId !== currentUser.uid) throw new Error("Quý nhân không có quyền thu hồi phủ đệ này.");
+                    customManors = customManors.filter(m => m.id !== manorId); await persistPlayerWorldState();
+                    populatePalaceSelectOptions(); populateRosterPalaceFilter(); renderAllViews();
+                    if (selectedPalaceId === manorId) closePalaceDetail();
+                    showImperialToast("Đã Thu Hồi Phủ Đệ", `Đã thu hồi ${manorName}.`);
+                } catch (err) { showImperialToast("Lỗi Thao Tác", err.message || "Không thể thu hồi phủ đệ lúc này.", "error"); }
+            });
         };
 
         // =====================================================================
@@ -2468,22 +2439,14 @@
         }
 
         // Gắn sự kiện & khởi chạy ứng dụng
-        document.getElementById('btn-enter-palace').addEventListener('click', () => enterPalace(false));
-        document.getElementById('btn-quick-seal').addEventListener('click', () => enterPalace(true));
-        document.getElementById('noble-alias-input').addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') enterPalace(false);
-        });
-        document.getElementById('noble-passcode-input').addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') enterPalace(false);
-        });
-
+        document.getElementById('btn-enter-palace').addEventListener('click', () => enterPalace("login"));
+        document.getElementById('btn-register-account').addEventListener('click', () => enterPalace("register"));
+        document.getElementById('btn-forgot-password').addEventListener('click', requestPasswordReset);
+        document.getElementById('noble-password-input').addEventListener('keypress', e => { if (e.key === 'Enter') enterPalace("login"); });
+        document.getElementById('noble-email-input').addEventListener('keypress', e => { if (e.key === 'Enter') enterPalace("login"); });
         window.addEventListener('DOMContentLoaded', () => {
-            loadLocalBackup();
-            populatePalaceSelectOptions();
-            populateRosterPalaceFilter();
-            renderAllViews();
+            loadLocalBackup(); populatePalaceSelectOptions(); populateRosterPalaceFilter(); renderAllViews();
             autoRestorePreviousNobleSession();
-            initSupabase().catch(() => {});
         });
     </script>
 </body>
