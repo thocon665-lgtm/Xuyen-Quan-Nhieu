@@ -1244,9 +1244,12 @@
     <!-- MÃ NGUỒN ĐIỀU KHIỂN, LƯU TRỮ BỀN VỮNG & XUẤT WEBSITE (.HTML)       -->
     <!-- ===================================================================== -->
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
+        const SUPABASE_URL = "https://mwhvjjefjeoralenqzwf.supabase.co";
+        const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_MPU430Ce5_5gNd_XL_RBFA_2BcE6WB3";
+        const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+            auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+        });
 
         // 1. DANH SÁCH 16 CUNG NỘI ĐÌNH & 3 VƯƠNG PHỦ HOÀNG THẤT (KHÔNG NHÂN VẬT CÓ SẴN)
         const BASE_PALACES_DATA = [
@@ -1417,81 +1420,71 @@
             return [...BASE_PALACES_DATA, ...mappedManors];
         }
 
-        // Kết nối cơ sở dữ liệu đám mây công khai
-        async function initFirebase() {
-            try {
-                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-                    const firebaseConfig = JSON.parse(__firebase_config);
-                    const app = initializeApp(firebaseConfig);
-                    auth = getAuth(app);
-                    db = getFirestore(app);
-
-                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                        await signInWithCustomToken(auth, __initial_auth_token);
-                    } else {
-                        await signInAnonymously(auth);
-                    }
-
-                    onAuthStateChanged(auth, (user) => {
-                        if (user) {
-                            currentUser = user;
-                            subscribeToPublicData();
-                        }
-                    });
-                } else {
-                    currentUser = { uid: "local-noble-" + Math.random().toString(36).slice(2, 9) };
-                }
-            } catch (error) {
-                console.warn("Đang vận hành bằng bộ nhớ cục bộ bền vững:", error);
-                currentUser = { uid: "local-noble-" + Date.now() };
-            }
+        // Kết nối Supabase và đồng bộ sổ bộ nhân vật.
+        let supabaseInitPromise = null;
+        let characterRealtimeChannel = null;
+        function mapCharacterRow(row) {
+            const extra = row.app_data && typeof row.app_data === "object" ? row.app_data : {};
+            return { ...extra, id: row.id, name: row.name || extra.name || "", age: row.age || extra.age || "",
+                origin: row.origin || extra.origin || "", title: extra.title || row.family_name || "",
+                description: extra.description || row.biography || "", avatarUrl: extra.avatarUrl || row.image_url || FALLBACK_AVATAR,
+                ownerKey: extra.ownerKey || "", creatorId: row.owner_id, creatorName: extra.creatorName || "Quý Nhân",
+                createdAt: row.created_at ? new Date(row.created_at).getTime() : (extra.createdAt || Date.now()),
+                updatedAt: row.updated_at ? new Date(row.updated_at).getTime() : (extra.updatedAt || Date.now()) };
         }
-
+        async function refreshCharactersFromSupabase() {
+            if (!currentUser) return;
+            const { data, error } = await supabase.from("characters").select("*").order("created_at", { ascending: false });
+            if (error) throw error;
+            cloudCharacters = (data || []).map(mapCharacterRow);
+            saveLocalBackup(); renderAllViews();
+        }
         function subscribeToPublicData() {
-            if (!db || !currentUser) return;
-
-            const charsCol = collection(db, 'artifacts', appId, 'public', 'data', 'characters');
-            onSnapshot(charsCol, (snapshot) => {
-                const list = [];
-                snapshot.forEach((docSnap) => {
-                    list.push({ id: docSnap.id, ...docSnap.data() });
-                });
-                list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                if (list.length > 0 || cloudCharacters.length === 0) {
-                    cloudCharacters = list;
-                    saveLocalBackup();
-                }
-                renderAllViews();
-            }, (err) => console.warn("Đồng bộ nhân vật:", err));
-
-            const manorsCol = collection(db, 'artifacts', appId, 'public', 'data', 'custom_manors');
-            onSnapshot(manorsCol, (snapshot) => {
-                const mList = [];
-                snapshot.forEach((docSnap) => {
-                    mList.push({ id: docSnap.id, ...docSnap.data() });
-                });
-                mList.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                if (mList.length > 0 || customManors.length === 0) {
-                    customManors = mList;
-                    saveLocalBackup();
-                }
-                populatePalaceSelectOptions();
-                populateRosterPalaceFilter();
-                renderAllViews();
-            }, (err) => console.warn("Đồng bộ phủ đệ:", err));
-
-            const plotsCol = collection(db, 'artifacts', appId, 'public', 'data', 'palace_plots');
-            onSnapshot(plotsCol, (snapshot) => {
-                const plotsMap = { ...palaceCustomPlots };
-                snapshot.forEach((docSnap) => {
-                    plotsMap[docSnap.id] = docSnap.data().plotText || "";
-                });
-                palaceCustomPlots = plotsMap;
-                saveLocalBackup();
-                if (selectedPalaceId) openPalaceDetail(selectedPalaceId);
-            }, (err) => console.warn("Đồng bộ thế cục:", err));
+            if (!currentUser) return;
+            if (characterRealtimeChannel) supabase.removeChannel(characterRealtimeChannel);
+            characterRealtimeChannel = supabase.channel("xq-characters-live")
+                .on("postgres_changes", { event: "*", schema: "public", table: "characters" }, () => {
+                    refreshCharactersFromSupabase().catch(err => console.warn("Lỗi đồng bộ nhân vật:", err));
+                }).subscribe();
+            refreshCharactersFromSupabase().catch(err => {
+                console.error("Lỗi tải sổ bộ nhân vật:", err);
+                showImperialToast("Chưa Tải Được Sổ Bộ", err.message || "Xin kiểm tra kết nối Supabase.", "error");
+            });
         }
-
+        async function initSupabase() {
+            if (supabaseInitPromise) return supabaseInitPromise;
+            supabaseInitPromise = (async () => {
+                const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+                if (sessionError) throw sessionError;
+                let user = sessionData.session?.user || null;
+                if (!user) {
+                    const { data, error } = await supabase.auth.signInAnonymously();
+                    if (error) throw error;
+                    user = data.user;
+                }
+                if (!user) throw new Error("Supabase chưa cấp được phiên người chơi.");
+                currentUser = { uid: user.id, isAnonymous: user.is_anonymous === true };
+                subscribeToPublicData();
+                supabase.auth.onAuthStateChange((_event, session) => {
+                    if (session?.user) {
+                        currentUser = { uid: session.user.id, isAnonymous: session.user.is_anonymous === true };
+                        subscribeToPublicData();
+                    }
+                });
+                return currentUser;
+            })().catch(error => {
+                supabaseInitPromise = null; currentUser = null;
+                console.error("Lỗi khởi tạo Supabase:", error);
+                showImperialToast("Chưa Kết Nối Được Kho Dữ Liệu", "Không thể xác thực người chơi. Hãy bật Anonymous Sign-Ins trong Supabase Auth.", "error");
+                throw error;
+            });
+            return supabaseInitPromise;
+        }
+        function characterToSupabaseRow(payload) {
+            return { owner_id: currentUser.uid, name: payload.name, age: payload.age || null, origin: payload.origin || null,
+                family_name: payload.title || null, biography: payload.description || null, image_url: payload.avatarUrl || null,
+                is_public: true, app_data: payload, updated_at: new Date().toISOString() };
+        }
         function autoRestorePreviousNobleSession() {
             try {
                 const saved = localStorage.getItem(STORAGE_KEYS.SESSION);
@@ -1559,17 +1552,7 @@
                 localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify({ alias, passcode, ownerKey }));
             } catch (e) {}
 
-            if (db && currentUser && !currentUser.uid.startsWith("local-")) {
-                try {
-                    const nobleSealRef = doc(db, 'artifacts', appId, 'public', 'data', 'noble_seals', ownerKey);
-                    await setDoc(nobleSealRef, {
-                        nobleAlias: alias,
-                        ownerKey: ownerKey,
-                        lastUid: currentUser.uid,
-                        lastEnteredAt: Date.now()
-                    }, { merge: true });
-                } catch (e) {}
-            }
+            // Phiên người chơi được Supabase Auth lưu bền vững trên thiết bị.
 
             document.getElementById('header-noble-name').textContent = currentNobleAlias;
             document.getElementById('my-chars-owner-label').textContent = currentNobleAlias;
@@ -2343,31 +2326,29 @@
             submitBtn.disabled = true;
 
             try {
-                if (db && currentUser && !currentUser.uid.startsWith("local-")) {
-                    const charsCol = collection(db, 'artifacts', appId, 'public', 'data', 'characters');
-                    if (editId) {
-                        const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'characters', editId);
-                        await updateDoc(docRef, payload);
-                        showImperialToast("Tu Sửa Thành Công", `Hồ sơ của ${payload.name} đã được cập nhật.`);
-                    } else {
-                        payload.createdAt = Date.now();
-                        await addDoc(charsCol, payload);
-                        showImperialToast("Ghi Sổ Thành Công", `Nhân vật ${payload.name} đã được lưu vào sổ bộ công khai.`);
-                    }
+                await initSupabase();
+                if (!currentUser?.uid) throw new Error("Chưa xác thực được người chơi; hồ sơ chưa được lưu lên máy chủ.");
+                const row = characterToSupabaseRow(payload);
+                const isCloudId = editId && !String(editId).startsWith("oc-");
+                let savedRow;
+                if (isCloudId) {
+                    const { data, error } = await supabase.from("characters").update(row)
+                        .eq("id", editId).eq("owner_id", currentUser.uid).select("*").single();
+                    if (error) throw error;
+                    savedRow = data;
                 } else {
-                    if (editId) {
-                        const idx = cloudCharacters.findIndex(c => c.id === editId);
-                        if (idx !== -1) cloudCharacters[idx] = { ...cloudCharacters[idx], ...payload };
-                    } else {
-                        payload.id = "oc-" + Date.now();
-                        payload.createdAt = Date.now();
-                        cloudCharacters.unshift(payload);
-                    }
-                    saveLocalBackup();
-                    renderAllViews();
-                    showImperialToast("Ghi Sổ Thành Công", `Hồ sơ ${payload.name} đã được lưu bền vững.`);
+                    row.created_at = new Date().toISOString();
+                    const { data, error } = await supabase.from("characters").insert(row).select("*").single();
+                    if (error) throw error;
+                    savedRow = data;
+                    if (editId) cloudCharacters = cloudCharacters.filter(c => c.id !== editId);
                 }
-
+                const savedCharacter = mapCharacterRow(savedRow);
+                const existingIndex = cloudCharacters.findIndex(c => c.id === savedCharacter.id);
+                if (existingIndex >= 0) cloudCharacters[existingIndex] = savedCharacter;
+                else cloudCharacters.unshift(savedCharacter);
+                saveLocalBackup(); renderAllViews();
+                showImperialToast(isCloudId ? "Tu Sửa Thành Công" : "Ghi Sổ Thành Công", "Hồ sơ " + payload.name + " đã được lưu vào Supabase và đồng bộ trực tuyến.");
                 closeCreateCharacterModal();
                 openPalaceDetail(payload.palaceId);
             } catch (err) {
@@ -2384,14 +2365,12 @@
                 `Quý nhân có chắc chắn muốn xóa hồ sơ của "${charName}" khỏi sổ bộ không?`,
                 async () => {
                     try {
-                        if (db && currentUser && !currentUser.uid.startsWith("local-")) {
-                            const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'characters', charId);
-                            await deleteDoc(docRef);
-                        } else {
-                            cloudCharacters = cloudCharacters.filter(c => c.id !== charId);
-                            saveLocalBackup();
-                            renderAllViews();
-                        }
+                        await initSupabase();
+                        if (!currentUser?.uid) throw new Error("Chưa xác thực được người chơi.");
+                        const { error } = await supabase.from("characters").delete().eq("id", charId).eq("owner_id", currentUser.uid);
+                        if (error) throw error;
+                        cloudCharacters = cloudCharacters.filter(c => c.id !== charId);
+                        saveLocalBackup(); renderAllViews();
                         closeCharacterDetailModal();
                         showImperialToast("Đã Xóa Hồ Sơ", `Đã rút hồ sơ của ${charName} khỏi sổ bộ.`);
                     } catch (err) {
@@ -2479,7 +2458,7 @@
             populateRosterPalaceFilter();
             renderAllViews();
             autoRestorePreviousNobleSession();
-            initFirebase();
+            initSupabase().catch(() => {});
         });
     </script>
 </body>
