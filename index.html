@@ -1222,6 +1222,7 @@
         import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
         const SUPABASE_URL = "https://mwhvjjefjeoralenqzwf.supabase.co";
         const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_MPU430Ce5_5gNd_XL_RBFA_2BcE6WB3";
+        const isPasswordRecoveryRedirect = window.location.hash.includes("type=recovery");
         const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
             auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
         });
@@ -1524,7 +1525,7 @@
             try {
                 if (mode === "register") {
                     if (!alias) throw new Error("Xin nhập Danh Xưng Quý Nhân trước khi khai tài khoản.");
-                    const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { display_name: alias }, emailRedirectTo: window.location.origin } });
+                    const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { display_name: alias }, emailRedirectTo: window.location.origin + window.location.pathname } });
                     if (error) throw error;
                     if (!data.session) { showImperialToast("Đã Gửi Thư Xác Minh", "Hãy mở Email và xác nhận tài khoản, sau đó quay lại đăng nhập."); return; }
                     await enterAuthenticatedUser(data.user, alias);
@@ -1565,7 +1566,7 @@
                 const alias = user.user_metadata?.display_name || user.email?.split("@")[0] || "Quý Nhân";
                 currentNobleAlias = alias; currentNobleKey = user.id; currentUser = { uid: user.id, email: user.email || "", isAnonymous: false };
                 await initSupabase(); await completeEnterPalace(alias, true);
-                if (window.location.hash.includes("type=recovery")) window.setTimeout(() => promptPasswordRecovery(), 300);
+                if (isPasswordRecoveryRedirect) window.setTimeout(() => promptPasswordRecovery(), 300);
             } catch (error) { console.warn("Không thể khôi phục phiên đăng nhập:", error); }
         }
         async function completeEnterPalace(alias, isSilentRestore = false) {
