@@ -1434,11 +1434,35 @@
         }
         async function refreshCharactersFromSupabase() {
             if (!currentUser) return;
+            const pendingLocal = cloudCharacters.filter(c => String(c.id || "").startsWith("oc-"));
             const { data, error } = await supabase.from("characters").select("*").order("created_at", { ascending: false });
             if (error) throw error;
-            cloudCharacters = (data || []).map(mapCharacterRow);
-            saveLocalBackup(); renderAllViews();
+            const remoteCharacters = (data || []).map(mapCharacterRow);
+            cloudCharacters = [...remoteCharacters, ...pendingLocal];
+            saveLocalBackup();
+            renderAllViews();
         }
+
+        async function migrateLocalCharactersToSupabase() {
+            const pending = cloudCharacters.filter(c => String(c.id || "").startsWith("oc-"));
+            const migratedIds = [];
+            for (const character of pending) {
+                try {
+                    const row = characterToSupabaseRow(character);
+                    row.created_at = character.createdAt ? new Date(character.createdAt).toISOString() : new Date().toISOString();
+                    const { error } = await supabase.from("characters").insert(row);
+                    if (error) throw error;
+                    migratedIds.push(character.id);
+                } catch (error) {
+                    console.warn("Chưa thể chuyển hồ sơ cũ lên Supabase:", character.name, error);
+                }
+            }
+            if (migratedIds.length) {
+                cloudCharacters = cloudCharacters.filter(c => !migratedIds.includes(c.id));
+                saveLocalBackup();
+            }
+        }
+
         function subscribeToPublicData() {
             if (!currentUser) return;
             if (characterRealtimeChannel) supabase.removeChannel(characterRealtimeChannel);
@@ -1464,6 +1488,7 @@
                 }
                 if (!user) throw new Error("Supabase chưa cấp được phiên người chơi.");
                 currentUser = { uid: user.id, isAnonymous: user.is_anonymous === true };
+                await migrateLocalCharactersToSupabase();
                 subscribeToPublicData();
                 supabase.auth.onAuthStateChange((_event, session) => {
                     if (session?.user) {
